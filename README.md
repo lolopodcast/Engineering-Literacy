@@ -4,6 +4,7 @@
 A bilingual, interactive engineering literacy series for product and project managers.
 
 - 01 [電路學 Electrical Circuits](https://lolopodcast.github.io/Engineering-Literacy/electrical-circuits/)
+- 02 [電子學 Electronics](https://lolopodcast.github.io/Engineering-Literacy/electronics/)
 
 案例為原創虛構，數字為教學設計。The case is fictional and its figures were created for teaching.
 
