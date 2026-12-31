@@ -41,8 +41,10 @@ const LocalVoice = (() => {
   }
   // Speech only: use second-tone homophones for 量 (to measure) and 調 (to adjust).
   // Both keep the fourth tone in words such as 能量, 微量, 量產 and 步調.
+  // LED is spelled out. 2 before a counting word is 兩, but 第 2 stays 二. 重工 takes the second tone.
   function spoken(text) {
-    return english ? text : text.replace(/(?<![容能數餘本用重質流產總微購訂大小理]|資料|(?<!至)少)量(?!產|化|販)/g, "良").replace(/(?<![步單音語強聲])調(?!查)/g, "條");
+    text = text.replace(/\bLED(s?)\b/g, "L E D$1");
+    return english ? text : text.replace(/(?<![\d.,/第]|第 ) ?(?<![\d.,/第]|第 )2 ?(?=(?:種|個|顆|台|次|項|件|份|點|隻|條|題|張|列|段|週|天|倍|層|類|組|位|人|伏特|安培|瓦|毫|小時|分鐘|秒))/g, "兩").replace(/重工/g, "崇工").replace(/(?<![容能數餘本用重質流產總微購訂大小理]|資料|(?<!至)少)量(?!產|化|販)/g, "良").replace(/(?<![步單音語強聲])調(?!查)/g, "條");
   }
   function cancel() {
     held = null;
