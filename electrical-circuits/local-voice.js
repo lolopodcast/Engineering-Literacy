@@ -1,0 +1,91 @@
+"use strict";
+const LocalVoice = (() => {
+  const synth = window.speechSynthesis;
+  let english, active, held, onlineApproved = false;
+  // Some browsers load the voice list only after the first request.
+  try { synth?.getVoices(); } catch {}
+  const key = v => JSON.stringify([v.voiceURI,v.name,v.lang]);
+  function voices() {
+    if (!synth || !window.SpeechSynthesisUtterance) return [];
+    try { return synth.getVoices().filter(v => v.name); } catch { return []; }
+  }
+  function available() {
+    const locale = english ? /^en[-_](GB|US)$/i : /^zh[-_](Hant[-_])?TW$/i;
+    return voices().filter(v => v.localService === true &&
+      locale.test(v.lang) && !/\b(online|cloud|remote)\b|線上|雲端/i.test(v.name));
+  }
+  // Chrome's online British male voice. The text is sent to Google, so ask first.
+  function onlineVoice() {
+    return english ? voices().find(v => v.name === "Google UK English Male") : undefined;
+  }
+  function preferred(v) {
+    return english ? /\b(male|george|ryan|daniel|oliver|david|mark|guy)\b/i.test(v.name) && !/\bfemale\b/i.test(v.name)
+                   : /ya[\s-]?ting|雅婷/i.test(v.name);
+  }
+  function setLanguage(en) { english = !!en; }
+  function selected() {
+    let list = available();
+    // English: British voices first, then local American voices.
+    if (english) {
+      const british = list.filter(v => /^en[-_]GB$/i.test(v.lang));
+      if (british.length) list = british;
+    }
+    const local = list.find(preferred) || list.find(v => v.default) || list[0];
+    if (local) return local;
+    const online = onlineVoice();
+    if (!online) return undefined;
+    if (!onlineApproved) onlineApproved = window.confirm(
+      "This device has no local English voice. Use Chrome's online British male voice? The narration text will be sent to Google.\n\n" +
+      "這台電腦沒有本機英文聲線。要改用 Chrome 的線上英式男聲嗎？旁白文字會傳送給 Google 處理。");
+    return onlineApproved ? online : undefined;
+  }
+  // Speech only: use second-tone homophones for 量 (to measure) and 調 (to adjust).
+  // 量 keeps the fourth tone in words such as 能量, 容量 and 數量.
+  function spoken(text) {
+    return english ? text : text.replace(/(?<![容能數餘本用重質流產總])量/g, "良").replace(/調/g, "條");
+  }
+  function cancel() {
+    held = null;
+    if (!active) return;
+    active = null;
+    synth.cancel();
+    if (synth.paused) synth.resume();
+  }
+  function speak(text, voice, done, fail) {
+    if (active || !voice) return fail();
+    const allowed = onlineApproved ? [...available(), onlineVoice()].filter(Boolean) : available();
+    const current = allowed.find(v => key(v) === key(voice));
+    if (!current) return fail();
+    try {
+      const u = new SpeechSynthesisUtterance(spoken(text));
+      u.voice = current;
+      u.lang = current.lang;
+      u.rate = english ? 0.9 : 1;
+      if (u.voice !== current) return fail();
+      active = {u, text, voice: current, done, fail};
+      u.onend = u.onerror = event => {
+        if (active?.u !== u) return;
+        active = null;
+        if (event.type === "end") done(); else fail();
+      };
+      synth.speak(u);
+    } catch { active = null; fail(); }
+  }
+  function pause() {
+    if (!active) return;
+    if (active.voice.localService === true) return synth.pause();
+    // Online voices may not resume reliably. Stop now and repeat the sentence on resume.
+    const sentence = active;
+    cancel();
+    held = sentence;
+  }
+  function resume() {
+    if (held) {
+      const {text, voice, done, fail} = held;
+      held = null;
+      return speak(text, voice, done, fail);
+    }
+    if (active || synth?.paused) synth.resume();
+  }
+  return {setLanguage, selected, speak, cancel, pause, resume};
+})();
