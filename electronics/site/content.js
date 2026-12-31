@@ -3,7 +3,7 @@ const meta={
  "code": "EL01",
  "store": "el.el.web.01",
  "number": "02",
- "film": "",
+ "film": "https://youtu.be/9L-jGYZY6Pc",
  "animation": "../animation/Preview.html",
  "title": "電子學~Electronics",
  "lead": "從 5 個工作問題開始~5 questions for your next review",
