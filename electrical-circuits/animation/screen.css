@@ -1,0 +1,12 @@
+*{box-sizing:border-box}body{margin:0;background:#1f191b;color:#fffaf0;font:16px/1.4 "Segoe UI","Microsoft JhengHei",sans-serif}main{width:min(100%,1440px,calc(150vh - 240px));min-width:min(620px,100%);margin:auto}header,nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:7px 0}header{color:#efd4b5;font-weight:600}span,p{font-size:14px}#picture{position:relative;aspect-ratio:16/9;container-type:inline-size;background:#fffdf7}#picture>div,#picture>img{position:absolute;inset:0;width:100%;height:100%}svg{display:block;width:100%}#diagram svg{font-weight:600}#intro svg{height:100%}#picture>[hidden]{display:none}#course,#series,#credit,#page{position:absolute;font:400 1.5cqw/1.2 "Segoe UI","Microsoft JhengHei",sans-serif;color:#725958;white-space:pre}
+#course{left:6.4%;top:5.55%;color:#851d39;font-weight:600;font-size:2.1cqw}
+#series{right:4.3%;top:6.5%}
+#credit{left:4.3%;bottom:2.1%}
+#page{right:4.3%;bottom:2.1%;font-weight:600;font-variant-numeric:tabular-nums}
+#diagram[hidden]~#series,#diagram[hidden]~#page{color:#fffdf7}
+#sub{display:grid;text-align:center;background:#120f10;padding:6px 8px;font-size:clamp(13.6px,1.88vh,19.2px);line-height:1.33;align-items:center}#sub>div{grid-area:1/1;visibility:hidden;white-space:pre-line;overflow-wrap:anywhere}#sub>div.live{visibility:visible}#sub [lang=en]{color:#efcc9e;font-size:.94em}button{flex:auto;background:#443438;border:1px solid #bfa5a5;color:white;padding:8px;border-radius:5px;cursor:pointer;font-size:16px}button[aria-current=true]{background:#f2d8b4;color:#471529}button:focus-visible{outline:3px solid #2cb7be}p{margin:0 0 1em;color:#dac9c2}@media(max-width:760px){header,p{padding-inline:8px}#sub>div{white-space:normal}button{min-width:17%}}
+.playback{display:flex;align-items:center;gap:6px;padding:6px 0}
+.playback button,.playback select{flex:none;min-width:0;padding:6px 8px;font:inherit;border-radius:5px}
+#timeline{flex:1;min-width:0;accent-color:#f2d8b4}
+#play{background:#f2d8b4;color:#471529;font-weight:600}
+a{color:#efcc9e}
