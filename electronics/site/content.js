@@ -4,6 +4,7 @@ const meta={
  "store": "el.el.web.01",
  "number": "02",
  "film": "",
+ "animation": "../animation/Preview.html",
  "title": "電子學~Electronics",
  "lead": "從 5 個工作問題開始~5 questions for your next review",
  "intro": "客戶說：「換個燈就好。」供應商說：「替代料的規格更好。」身為產品或專案經理，你會先問什麼，再答應？~“Just change the light,” says the customer. “The replacement part has better specs,” says the supplier. As a product or project manager, what would you ask before saying yes?",
@@ -55,7 +56,9 @@ const meta={
     "替代料~Replacement part",
     "額定 6 安培。控制電壓 10 伏特時，導通電阻不高於 50 毫歐姆。閾值電壓 2.0–4.0 伏特。有現貨。~Rated at 6 amperes. On-resistance is at most 50 milliohms at a control voltage of 10 volts. Threshold is 2.0–4.0 volts. In stock.",
     "產品條件~The product",
-    "控制訊號 3.3 伏特。風扇電源 5 伏特，啟動需要 0.50 安培，而且至少要有 4.5 伏特。~The control signal is 3.3 volts. The fan runs from 5 volts and needs 0.50 amperes and at least 4.5 volts to start."
+    "控制訊號 3.3 伏特。風扇電源 5 伏特，啟動需要 0.50 安培，而且至少要有 4.5 伏特。~The control signal is 3.3 volts. The fan runs from 5 volts and needs 0.50 amperes and at least 4.5 volts to start.",
+    "後來的量測結果（虛構的教學數字）~Later measurements (fictional teaching figures)",
+    "正常樣機，25°C：電晶體用掉 0.15 伏特，電流 0.50 安培，風扇得到 4.85 伏特。異常機，10°C：電晶體用掉 1.2 伏特，電流 0.40 安培，風扇得到 3.8 伏特。~Good prototype at 25°C: the transistor takes 0.15 volts at 0.50 amperes, and the fan gets 4.85 volts. Failed unit at 10°C: the transistor takes 1.2 volts at 0.40 amperes, and the fan gets 3.8 volts."
    ],
    "records": [
     1
@@ -142,8 +145,8 @@ const course=[
    "Copper conducts easily and plastic hardly at all. Semiconductors such as silicon sit in between. Adding tiny amounts of other elements produces 2 types of material, called P-type and N-type. Join them and you have a diode. It works like a one-way valve, letting current flow easily in only one direction. A power adapter uses this to turn alternating current into current that flows one way. That's called rectification.",
    "LED（light-emitting diode）是會發光的二極體。方向接對後，兩端還要有足夠的電壓，電流才會明顯增加。LED 在指定電流下亮著時，兩端的電壓叫順向電壓（forward voltage）。光的顏色由半導體材料決定，所以換顏色等於換材料，順向電壓也跟著變。電壓只要再高一點，電流就可能大幅增加，因此要串聯一個電阻來限制電流。",
    "An LED is a diode that gives off light. Even the right way round, it needs enough voltage before the current rises noticeably. The voltage across a lit LED at a stated current is its forward voltage. The semiconductor material sets the colour, so a new colour means a new material and a different forward voltage. Beyond that point, a small rise in voltage can cause a large rise in current. That's why a resistor is placed in series to limit it.",
-   "電源是 3.3 伏特。紅色 LED 用掉約 2.0 伏特，剩下 1.3 伏特在電阻上。藍色 LED 需要約 3.0 伏特，電阻上只剩 0.3 伏特。電阻沒換，電流就從 10 毫安培降到大約 2.3 毫安培。藍燈本身可能沒有問題，是原本的電路不適合它。",
-   "The supply is 3.3 volts. The red LED takes about 2.0 volts, leaving 1.3 volts across the resistor. The blue LED needs about 3.0 volts, leaving only 0.3 volts. With the same resistor, the current falls from 10 milliamperes to about 2.3 milliamperes. The blue LED may be perfectly good. The original circuit just doesn't suit it.",
+   "電源是 3.3 伏特。紅色 LED 用掉約 2.0 伏特，剩下 1.3 伏特在電阻上。藍色 LED 需要約 3.0 伏特，電阻上只剩 0.3 伏特。電流等於電阻上的電壓除以電阻值。電阻同樣是 130 歐姆，電流就從 10 毫安培降到大約 2.3 毫安培。藍燈本身可能沒有問題，是原本的電路不適合它。",
+   "The supply is 3.3 volts. The red LED takes about 2.0 volts, leaving 1.3 volts across the resistor. The blue LED needs about 3.0 volts, leaving only 0.3 volts. The current is the voltage across the resistor divided by its resistance. That is still 130 ohms, so the current falls from 10 milliamperes to about 2.3. The blue LED may be perfectly good. The original circuit just doesn't suit it.",
    "亮不亮，還要看人眼。在明亮的環境裡，人眼對綠光最敏感，對藍光和紅光都比較不敏感。發出相同的光功率時，470 奈米的藍光看起來只有 630 奈米紅光的約 1/3 亮。到了暗處，情況會反過來，人眼對藍光變得比紅光敏感得多，放在臥室的藍燈反而可能刺眼。所以要先問客戶：「裝在哪裡？白天看還是晚上看？離多遠？」再到相同的環境裡確認亮度。",
    "Brightness also depends on the human eye. In bright surroundings, our eyes are most sensitive to green and less sensitive to blue and red. For the same optical power, blue light at 470 nanometres looks only about 1/3 as bright as red light at 630 nanometres. In the dark, it's the other way round. Our eyes become far more sensitive to blue than to red, so a blue light in a bedroom may be glaring. So ask the customer first, “Where will it be used? By day or at night? From how far away?” Then check the brightness in the same conditions.",
    "量產前改設計，通常叫設計變更（design change）。量產後再改，就要走工程變更（engineering change），影響大得多。成品和做到一半的在製品（work in progress）要不要重新修改，也就是重工（rework）？紅色 LED 的庫存和在途訂單怎麼處理？別的產品能不能用？藍色 LED 是不是共用料？如果要特別採購，交期多長、最少要買多少？物料清單（BOM）從哪一版、哪一天開始換？如果物料需求計畫（MRP）還照舊版跑，工廠就會繼續買紅燈。",
@@ -615,27 +618,30 @@ const course=[
    "基礎：電晶體是什麼~The basics: what a transistor does",
    "開關、放大與穩壓~Switching, amplifying and regulating",
    "剛開始導通，不等於完全導通~Starting to turn on isn't fully on",
-   "回到案例~Back to the case",
+   "回到案例：每一顆都不一樣~Back to the case: every part is different",
+   "從電阻到風扇~From resistance to the fan",
    "帶回會議室~Take it to the meeting",
    "動手算算看~Work it out"
   ],
   "body": [
    "新機型的風扇由一顆電晶體控制，這顆料缺貨，要等 12 週。供應商推薦替代料：「外形和腳位都一樣，額定電流 6 A，比原本的 3 A 還高，導通電阻也更低。」聽起來更好又有現貨，可以直接換嗎？",
    "A transistor controls the fan in the new model, but it's out of stock for 12 weeks. The supplier suggests a replacement: “Same package, same pins. It's rated for 6 amperes instead of 3, and its on-resistance is lower.” It sounds better, and it's available now. Can you just switch?",
-   "先認識 2 個名詞。導通電阻（on-resistance）是電晶體導通後，本身剩下的電阻，越低越好。控制電壓（control voltage）是加在電晶體控制腳上的電壓，用來決定它開或關。接著別只看數字大小，要看後面那一欄的測試條件。同樣寫「導通電阻」，一顆是在控制電壓 2.5 伏特時量的，另一顆是在 10 伏特時量的。條件不同，兩個數字就不能直接比。",
-   "Start with 2 terms. On-resistance is the resistance left in a transistor once it's on, so lower is better. Control voltage is the voltage on its control pin, which turns it on or off. Now look beyond the figures to the column beside them: the test conditions. Both data sheets list on-resistance, but one was measured with 2.5 volts on the control pin and the other with 10 volts. You can't compare the figures directly when the conditions differ.",
-   "電晶體（transistor）有 3 隻腳，用其中 1 隻的小訊號，控制另外 2 隻之間的大電流，就像用手指轉動水龍頭。常見的有兩類。MOSFET 的控制腳叫閘極（gate），加在閘極上的就是控制電壓，規格書寫作 VGS。穩定導通時，閘極幾乎不需要電流。雙極電晶體（BJT）用基極（base）的小電流控制。微控制器（microcontroller）是執行產品程式的小晶片，它的腳位推不動風扇，所以中間要加一顆電晶體。",
-   "A transistor has 3 terminals. A small signal at one controls a much larger current between the other 2, much as a finger on a tap controls the flow of water. There are 2 common types. The control pin of a MOSFET is called the gate. The voltage on it is the control voltage, written as VGS in data sheets. The gate needs almost no current once the transistor is on. A bipolar transistor (BJT) is controlled by a small current into its base. A microcontroller is the small chip that runs the product's program. Its pins can't drive a fan directly, so a transistor goes in between.",
+   "先認識 2 個名詞。導通電阻（on-resistance）是電晶體導通後，本身剩下的電阻，越低越好。控制電壓（control voltage）是加在電晶體控制腳上的電壓，用來決定它開或關。接著別只看數字大小，要看後面那一欄的測試條件。同樣寫「導通電阻」，一顆是在控制電壓 2.5 伏特時量的，另一顆是在 10 伏特時量的。廠商只保證在那個條件下做得到。條件不同，兩個數字就不能直接比。",
+   "Start with 2 terms. On-resistance is the resistance left in a transistor once it's on, so lower is better. Control voltage is the voltage on its control pin, which turns it on or off. Now look beyond the figures to the column beside them: the test conditions. Both data sheets list on-resistance, but one was measured with 2.5 volts on the control pin and the other with 10 volts. The maker guarantees each figure only under its own condition, so you can't compare them directly.",
+   "電晶體（transistor）有 3 隻腳，用其中 1 隻的小訊號，控制另外 2 隻之間的大電流，就像用手指轉動水龍頭。常見的有兩類。MOSFET 的控制腳叫閘極（gate），加在閘極上的就是控制電壓，規格書寫作 VGS。穩定導通時，閘極幾乎不需要電流。雙極電晶體（BJT）用基極（base）的小電流控制。微控制器（microcontroller）是執行產品程式的小晶片，它只送出控制訊號，推不動風扇。推動風扇的電流來自 5 伏特電源，先經過風扇，再經過電晶體，最後回到電源。電晶體在這裡只是開關。",
+   "A transistor has 3 terminals. A small signal at one controls a much larger current between the other 2, much as a finger on a tap controls the flow of water. There are 2 common types. The control pin of a MOSFET is called the gate. The voltage on it is the control voltage, written as VGS in data sheets. The gate needs almost no current once the transistor is on. A bipolar transistor (BJT) is controlled by a small current into its base. A microcontroller is the small chip that runs the product's program. It only sends the control signal and can't drive a fan. The fan's current comes from the 5-volt supply, passes through the fan and then the transistor, and returns to the supply. Here the transistor is just a switch.",
    "全開或全關時，電晶體是開關，這時浪費的電最少。停在中間時，輸出會跟著輸入的小變化而變，可以用來放大訊號，但也比較容易發熱。穩壓也用得到電晶體。線性穩壓器（linear regulator）把多出來的電壓變成熱，簡單、雜訊低。切換式穩壓器（switching regulator）則快速開關，通常比較省電，但零件較多，也會產生切換雜訊。",
    "Fully on or fully off, a transistor is a switch and wastes the least power. Held in between, its output follows small changes at the input. That lets it amplify a signal, but it also gets warmer. Transistors regulate voltage too. A linear regulator turns the extra voltage into heat. It's simple and quiet. A switching regulator turns on and off very quickly. It usually wastes less power, but it needs more parts and creates switching noise.",
    "閾值電壓（threshold voltage）是 MOSFET 剛開始導通時的控制電壓，規格書寫作 VGS(th)。「閾」讀作「玉」，意思是門檻。規格書通常在很小的電流下量它，例如 0.25 毫安培。風扇啟動需要 500 毫安培，是它的 2,000 倍。要讓大電流順利通過，控制電壓必須比閾值高出不少。導通電阻那一行寫的控制電壓，才是廠商保證的條件。",
    "Threshold voltage is the control voltage at which a MOSFET only just starts to conduct. Data sheets write it as VGS(th). They usually measure it at a tiny current, such as 0.25 milliamperes. The fan needs 500 milliamperes to start, which is 2,000 times more. For a large current to pass easily, the control voltage must be well above the threshold. The voltage listed beside on-resistance is the condition the manufacturer actually guarantees.",
-   "產品的控制訊號只有 3.3 伏特。原料在 2.5 伏特時就保證導通電阻不高於 60 毫歐姆，所以夠用。替代料的閾值電壓在 2.0 到 4.0 伏特之間，導通電阻只在 10 伏特時有保證。用 3.3 伏特去推，有些可能導通得不錯，有些可能只開一半，有些甚至還沒開始。規格書沒有保證，就不能當作可以。",
-   "The product's control signal is only 3.3 volts. The original part guarantees no more than 60 milliohms at 2.5 volts, so it has enough. The replacement's threshold can be anywhere from 2.0 to 4.0 volts, and its on-resistance is guaranteed only at 10 volts. At 3.3 volts, some parts may turn on well, some only halfway and some hardly at all. If the data sheet doesn't guarantee it, you can't assume it works.",
-   "問供應商：「控制電壓 3.3 伏特時，導通電阻最大是多少？低溫時呢？請給書面資料。」再問硬體主管：「風扇啟動時，電晶體兩端的壓降和溫度是多少？」有了答案，才能談能不能換。核准替代料是硬體主管的權責，PM 和 PjM 負責把條件問清楚。",
-   "Ask the supplier, “What is the maximum on-resistance at 3.3 volts? What about at low temperature? Please confirm in writing.” Then ask the hardware lead, “When the fan starts, what are the voltage drop and temperature of the transistor?” Only then can you discuss a switch. The hardware lead approves replacement parts. The PM and project manager make sure the conditions are clear.",
-   "電流乘以電阻，就是電晶體上的壓降。原料：0.50 A × 0.06 Ω = 0.03 V。壓降乘以電流就是發熱：0.03 V × 0.50 A = 0.015 W。如果一顆沒有完全導通，量到 1.2 V、0.40 A，發熱就是 0.48 W，風扇也只剩 5 − 1.2 = 3.8 V。再看線性穩壓器：把 5 V 降到 3.3 V，供應 0.2 A，會發熱 (5 − 3.3) × 0.2 = 0.34 W。",
-   "Multiply current by resistance to get the voltage drop across the transistor. For the original part, 0.50 A × 0.06 Ω = 0.03 V. Multiply the drop by the current to get the heat: 0.03 V × 0.50 A = 0.015 W. If a part doesn't turn on fully and you measure 1.2 V at 0.40 A, the heat is 0.48 W and the fan gets only 5 − 1.2 = 3.8 V. Now take a linear regulator that drops 5 V to 3.3 V and supplies 0.2 A. It gives off (5 − 3.3) × 0.2 = 0.34 W."
+   "產品的控制電壓是 3.3 伏特。原料的閾值是 0.6–1.2 伏特，3.3 伏特高出很多，每一顆都打得開，而且在 2.5 伏特時就保證導通電阻不高於 60 毫歐姆。替代料的閾值是 2.0–4.0 伏特，不但較高，也比較寬，結果要看是哪一顆。3.3 伏特高出閾值越多，開得越大，剩下的電阻越小。只高出一點，就只開一點。閾值高過 3.3 伏特的，就打不開。控制電路沒有改，所以換料時一定要比對 2 項：閾值電壓，以及保證導通電阻的控制電壓。",
+   "The product's control voltage is 3.3 volts. The original's threshold is 0.6–1.2 volts. 3.3 is well above that, so every part opens, and its on-resistance is guaranteed to be no more than 60 milliohms at 2.5 volts. The replacement's threshold is 2.0–4.0 volts, both higher and wider, so the result depends on the part. The further 3.3 is above the threshold, the wider the part opens and the less resistance is left. If it's only just above, the part opens only a little. If the threshold is higher than 3.3, it won't open. The control circuit hasn't changed, so always compare 2 things: the threshold voltage, and the control voltage at which on-resistance is guaranteed.",
+   "這裡有 2 種電壓，不要混在一起。3.3 伏特是控制訊號，只負責打開電晶體。推動風扇的是另一條路上的 5 伏特。電晶體剩下的電阻越大，用掉的電壓越多，風扇得到的就越少。在案例的量測中，正常樣機的電晶體用掉 0.15 伏特，風扇得到 4.85 伏特。有一台異常機用掉 1.2 伏特，風扇只剩 3.8 伏特，低於啟動需要的 4.5 伏特。這台可能閾值較高，但還沒量，所以仍是假說。電路學提到的 4.75 伏特，是整台監測器電源輸入的一般下限，4.5 伏特則是風扇的規格，兩者不同。",
+   "There are 2 voltages here, so keep them apart. The 3.3 volts is the control signal, and it only turns the transistor on. The fan runs on a separate 5 volts. The more resistance is left in the transistor, the more voltage it takes and the less the fan gets. In the case measurements, the transistor in a good prototype takes 0.15 volts, so the fan gets 4.85. In one failed unit it takes 1.2 volts, leaving the fan 3.8, below the 4.5 it needs to start. That part may have a higher threshold, but nobody has measured it, so this is still a hypothesis. The 4.75 volts in Electrical Circuits is the usual minimum at the monitor's power input. The 4.5 volts here is the fan's own specification.",
+   "問供應商：「我們的控制電壓維持 3.3 伏特。這顆料的閾值最高是多少？3.3 伏特時，導通電阻最大是多少？低溫時呢？請給書面資料。」再問硬體主管：「風扇啟動時，電晶體兩端的壓降和溫度是多少？」有了答案，才能談能不能換。核准替代料是硬體主管的權責，PM 和 PjM 負責把條件問清楚。",
+   "Ask the supplier, “Our control voltage stays at 3.3 volts. What is this part's highest threshold? What is its maximum on-resistance at 3.3 volts, and at low temperature? Please confirm in writing.” Then ask the hardware lead, “When the fan starts, what are the voltage drop and temperature of the transistor?” Only then can you discuss a switch. The hardware lead approves replacement parts. The PM and project manager make sure the conditions are clear.",
+   "電流乘以電阻，就是電晶體上的壓降。原料：0.50 A × 0.06 Ω = 0.03 V。壓降乘以電流就是發熱：0.03 V × 0.50 A = 0.015 W。再用案例的量測結果反推電阻。正常樣機是 0.15 V ÷ 0.50 A = 0.3 Ω，異常機是 1.2 V ÷ 0.40 A = 3 Ω。整條路的電阻變大，電流也跟著變小。異常機的發熱是 1.2 V × 0.40 A = 0.48 W，風扇只剩 5 − 1.2 = 3.8 V。替代料在 10 V 時的上限是 0.05 Ω，正常樣機卻有 0.3 Ω，是它的 6 倍，因為產品只提供 3.3 V。再看線性穩壓器：把 5 V 降到 3.3 V，供應 0.2 A，會發熱 (5 − 3.3) × 0.2 = 0.34 W。",
+   "Multiply current by resistance to get the voltage drop across the transistor. For the original part, 0.50 A × 0.06 Ω = 0.03 V. Multiply the drop by the current to get the heat: 0.03 V × 0.50 A = 0.015 W. Now work back to the resistance from the case measurements. The good prototype has 0.15 V ÷ 0.50 A = 0.3 Ω. The failed unit has 1.2 V ÷ 0.40 A = 3 Ω. With more resistance in the path, the current falls too. The failed unit's heat is 1.2 V × 0.40 A = 0.48 W, and its fan gets only 5 − 1.2 = 3.8 V. The replacement's limit is 0.05 Ω at 10 V. Even the good prototype has 0.3 Ω, 6 times that, because the product supplies only 3.3 V. Now take a linear regulator that drops 5 V to 3.3 V and supplies 0.2 A. It gives off (5 − 3.3) × 0.2 = 0.34 W."
   ],
   "cards": [
    [
@@ -1070,6 +1076,7 @@ const course=[
    "放大、濾波與取樣~Amplifying, filtering and sampling",
    "解析度不等於準確度~Resolution isn't accuracy",
    "回到案例~Back to the case",
+   "延伸：在規格內，就沒有差異嗎？~Going further: within spec, so no difference?",
    "帶回會議室~Take it to the meeting",
    "動手算算看~Work it out"
   ],
@@ -1084,8 +1091,10 @@ const course=[
    "Sensor signals are often tiny, so they're amplified first. The number of times larger is called the gain. Amplify 4 millivolts by 100 and you get 0.4 volts. But the noise gets larger too. A filter reduces unwanted rapid changes, often with the help of a capacitor. Sampling means taking a reading at set intervals. Sample too slowly and you may miss a change. Sample too fast and you use more power and store more data.",
    "解析度（resolution）是能分辨的最小一格。準確度（accuracy）是讀值離真實值多近。想像一支刻度畫到 0.1 公分的尺，但整支印歪了，少了 1 公分。刻度很細，量出來還是錯的。12 位元 ADC 把 3.3 伏特分成 4,096 格，每格約 0.8 毫伏特。這是解析度，不代表感測器準。",
    "Resolution is the smallest step you can tell apart. Accuracy is how close a reading is to the true value. Picture a ruler marked every 0.1 centimetres but printed 1 centimetre short. The marks are fine, but every measurement is wrong. A 12-bit ADC divides 3.3 volts into 4,096 steps of about 0.8 millivolts each. That's resolution. It says nothing about how accurate the sensor is.",
-   "放大後的訊號，每 1 毫伏特代表 1 ppm，所以 ADC 每格約 0.8 ppm，顯示個位數沒有問題。但感測器的準確度是 ±50 ppm。螢幕寫 1,003，真實值可能在 953 到 1,053 之間。參考儀器的 1,040 就在這個範圍裡，兩台差 37 並不奇怪。此外，讀值還會因雜訊上下跳動約 20 ppm。",
-   "After amplification, 1 millivolt represents 1 ppm, so each ADC step is about 0.8 ppm. Showing single digits is no problem. But the sensor is accurate only to ±50 ppm. When the display says 1,003, the true value could be anywhere from 953 to 1,053. The reference reading of 1,040 falls within that range, so a difference of 37 is no surprise. Noise also makes the reading jump by about 20 ppm either way.",
+   "放大後的訊號，每 1 毫伏特代表 1 ppm，所以 ADC 每格約 0.8 ppm，顯示個位數沒有問題。但感測器的準確度是 ±50 ppm。螢幕寫 1,003，真實值可能在 953 到 1,053 之間。參考儀器的 1,040 就在這個範圍裡，所以差 37 仍然符合規格。此外，讀值還會因雜訊上下跳動約 20 ppm。",
+   "After amplification, 1 millivolt represents 1 ppm, so each ADC step is about 0.8 ppm. Showing single digits is no problem. But the sensor is accurate only to ±50 ppm. When the display says 1,003, the true value could be anywhere from 953 to 1,053. The reference reading of 1,040 falls within that range, so a difference of 37 is still within the specification. Noise also makes the reading jump by about 20 ppm either way.",
+   "符合規格，不等於沒有差異。只讀 1 次，分不出是雜訊還是固定偏差。同一個位置重複讀 5 次，得到 1,012、988、1,005、995 和 1,000，每一次都比 1,040 低，就不太像碰巧。品質工程師會用統計檢定（statistical test）判斷這種差異，也會抽樣（sampling）多測幾台，看看整批產品是不是都這樣。你不必會算，但可以問：「量了幾次、幾台？參考儀器最近校正過嗎？」",
+   "Meeting the specification doesn't mean there is no difference. One reading can't tell noise from a constant offset. Take 5 readings at the same spot and you get 1,012, 988, 1,005, 995 and 1,000. Every one is below 1,040, so chance looks unlikely. Quality engineers use a statistical test to judge a difference like this. They also test a sample of several units to see whether the whole batch behaves the same way. You don't need to do the maths, but you can ask, “How many readings, and how many units? When was the reference instrument last calibrated?”",
    "問研發：「準確度是多少？在什麼溫度和濃度範圍內成立？多久要和可靠的參考值比對、修正一次，也就是校正（calibration）？」再跟行銷討論：「客戶需要的是準，還是看起來準？」顯示可以改成每 10 ppm 一格，廣告改寫準確度和適用條件。數字寫得比實際能力好，之後會變成客訴。",
    "Ask R&D, “What is the accuracy? Over what temperature and concentration range? How often does it need calibration, meaning a check and correction against a reliable reference?” Then ask marketing, “Does the customer need accuracy, or just the look of it?” The display could round to the nearest 10 ppm, and the ad could state the accuracy and conditions. Promise more than the product can do, and you'll hear about it in complaints.",
    "12 位元有 2 的 12 次方，也就是 4,096 格。3,300 mV ÷ 4,096 ≈ 0.8 mV，約等於 0.8 ppm。換成 16 位元有 65,536 格，每格約 0.05 mV。格子細了 16 倍，感測器的 ±50 ppm 卻沒有改變。再看平均：1,012、988、1,005、995、1,000 的平均是 1,000。平均能減少跳動，但如果參考值是 1,040，仍然少了 40。固定的偏差要靠校正。",
@@ -1245,6 +1254,14 @@ const course=[
    [
     "準確度~Accuracy",
     "讀值離真實值有多近。~How close a reading is to the true value."
+   ],
+   [
+    "抽樣~Sampling (of units)",
+    "從一批產品中抽出幾台來測，用來推估整批的狀況。和訊號的「取樣」不同。~Testing a few units from a batch to judge the whole batch. This is not the same as sampling a signal."
+   ],
+   [
+    "統計檢定~Statistical test",
+    "用資料判斷差異是碰巧，還是真的存在。常見的有 t 檢定。~A way to use data to judge whether a difference is real or just chance. The t-test is a common one."
    ],
    [
     "校正~Calibration",
@@ -1460,7 +1477,7 @@ const course=[
   "task": {
    "title": "這句廣告可以用嗎？~Can we print this claim?",
    "intro": [
-    "行銷準備了一句文案：「專業級二氧化碳監測，精準到 1 ppm。」有人建議換成 16 位元 ADC 來支持這個說法。首批生產 3,000 台，請你在 2 個工作日內提出建議。~Marketing has drafted this line: “Professional carbon dioxide monitoring, accurate to 1 ppm.” Someone suggests a 16-bit ADC to back it up. The first run is 3,000 units. You have 2 working days to make a recommendation."
+    "行銷準備了一句文案：「專業級二氧化碳監測，精準到 1 ppm。」有人建議換成 16 位元 ADC 來佐證這個說法。首批生產 3,000 台，請你在 2 個工作日內提出建議。~Marketing has drafted this line: “Professional carbon dioxide monitoring, accurate to 1 ppm.” Someone suggests a 16-bit ADC to back it up. The first run is 3,000 units. You have 2 working days to make a recommendation."
    ],
    "tables": [
     {
@@ -2006,12 +2023,12 @@ const course=[
    "Check 4 places in a data sheet. Absolute maximum ratings are limits you mustn't exceed, not recommended conditions. Recommended operating conditions show the normal range. Then look at the minimum, typical and maximum columns. A typical value isn't a guarantee. Finally, read the test conditions and footnotes for each line. Note the revision and date too, because data sheets get updated.",
    "積體電路（IC）把許多電晶體和其他元件做在一小片晶片上，再裝進封裝（package）。封裝提供腳位、保護和散熱。同一種封裝裡，可以裝完全不同的晶片。所以「外形和腳位相同」只代表焊得上去，不代表電氣特性、溫度範圍和可靠度也相同。",
    "An integrated circuit (IC) puts many transistors and other components on a small chip, which is then placed in a package. The package provides the pins, protection and a path for heat. Completely different chips can come in the same package. So “same package and pins” means the part can be soldered on. It doesn't mean the electrical behaviour, temperature range or reliability is the same.",
-   "同型號的元件也有個體差異（part-to-part variation），所以規格寫的是範圍。替代料的閾值電壓在 2.0 到 4.0 伏特之間，產品只給 3.3 伏特。閾值 2.2 伏特的可能還行，3.8 伏特的根本還沒導通，但兩顆都是合格品。溫度降低時，閾值電壓還會升高。設計要用最差的組合來檢查，不能只用典型值。",
-   "Parts with the same number still vary, so specifications give a range. The replacement's threshold can be anywhere from 2.0 to 4.0 volts, and the product supplies only 3.3. A part at 2.2 volts may work. One at 3.8 volts hasn't even started to conduct. Yet both meet the specification. Threshold also rises as temperature falls. A design has to be checked against the worst combination, not the typical value.",
-   "50 次成功，其實只測了 5 台。同一台再測 10 次，也看不出別台的差異。3 台異常機中，有 1 台量到電晶體壓降 1.2 伏特，風扇只得到 3.8 伏特，低於啟動需要的 4.5 伏特。「低溫讓閾值升高」是合理的假說（hypothesis），但還沒證實。原料沒在 10°C 測過，那 40 台也沒在 25°C 測過，異常機的閾值電壓也還沒量。",
-   "Those 50 successes came from only 5 units. Starting the same unit 10 times tells you nothing about the others. One of the 3 failed units showed a drop of 1.2 volts across the transistor, leaving the fan 3.8 volts. It needs 4.5 to start. “Low temperature raised the threshold” is a reasonable hypothesis, but it isn't confirmed. Nobody has tested the original part at 10°C or those 40 units at 25°C, and nobody has measured the threshold of the failed parts.",
-   "把問題分開問。硬體：「3.3 伏特、10°C 時，最差的一顆能不能啟動風扇？」品質：「要測幾台、幾個批次，標準是什麼？」採購：「原料的交期有書面確認嗎？」業務：「客戶的出貨日有沒有彈性？」替代料要經過核准，也要更新 BOM、檢驗標準和庫存，跟單元 1 的工程變更一樣。技術主管核准料，專案主管重排時程。",
-   "Ask each team its own question. Hardware: “At 3.3 volts and 10°C, will the worst part still start the fan?” Quality: “How many units, from how many batches, and against what standard?” Purchasing: “Do we have the original part's delivery date in writing?” Sales: “Is there any flexibility in the customer's date?” A replacement needs approval. It also means updating the BOM, the inspection standard and stock, just like the engineering change in lesson 1. The technical lead approves the part. The project lead reschedules the work.",
+   "同型號的元件也有個體差異（part-to-part variation），所以規格寫的是範圍。替代料的閾值電壓在 2.0 到 4.0 伏特之間，產品只給 3.3 伏特。閾值 2.2 伏特的可能還行，3.8 伏特的根本還沒導通，但兩顆都是合格品。溫度降低時，閾值電壓還會升高。設計要用最差的組合來檢查，不能只用典型值。電源也要算進去：如果電源降到一般下限 4.75 伏特，連正常樣機的風扇也只得到 4.75 − 0.15 = 4.60 伏特，只比需要的 4.5 伏特多 0.10 伏特。",
+   "Parts with the same number still vary, so specifications give a range. The replacement's threshold can be anywhere from 2.0 to 4.0 volts, and the product supplies only 3.3. A part at 2.2 volts may work. One at 3.8 volts hasn't even started to conduct. Yet both meet the specification. Threshold also rises as temperature falls. A design has to be checked against the worst combination, not the typical value. Include the supply too. If it drops to its usual minimum of 4.75 volts, even a good prototype's fan gets only 4.75 − 0.15 = 4.60 volts, just 0.10 above the 4.5 it needs.",
+   "50 次成功，其實只測了 5 台。同一台再測 10 次，也看不出別台的差異。3 台異常機中，有 1 台的電晶體用掉 1.2 伏特。5 伏特減掉 1.2，風扇只得到 3.8 伏特，低於啟動需要的 4.5 伏特。「低溫讓閾值升高」是合理的假說（hypothesis），但還沒證實。原料沒在 10°C 測過，那 40 台也沒在 25°C 測過，異常機的閾值電壓也還沒量。",
+   "Those 50 successes came from only 5 units. Starting the same unit 10 times tells you nothing about the others. One of the 3 failed units lost 1.2 volts across the transistor. 5 minus 1.2 leaves the fan only 3.8 volts. It needs 4.5 to start. “Low temperature raised the threshold” is a reasonable hypothesis, but it isn't confirmed. Nobody has tested the original part at 10°C or those 40 units at 25°C, and nobody has measured the threshold of the failed parts.",
+   "把問題分開問。硬體：「控制電路沒改，新料的閾值和保證條件比對過了嗎？3.3 伏特、10°C 時，最差的一顆能不能啟動風扇？」品質：「要測幾台、幾個批次，標準是什麼？」採購：「原料的交期有書面確認嗎？」業務：「客戶的出貨日有沒有彈性？」替代料要經過核准，也要更新 BOM、檢驗標準和庫存，跟單元 1 的工程變更一樣。技術主管核准料，專案主管重排時程。",
+   "Ask each team its own question. Hardware: “The control circuit hasn't changed. Have we compared the new part's threshold and guaranteed condition? At 3.3 volts and 10°C, will the worst part still start the fan?” Quality: “How many units, from how many batches, and against what standard?” Purchasing: “Do we have the original part's delivery date in writing?” Sales: “Is there any flexibility in the customer's date?” A replacement needs approval. It also means updating the BOM, the inspection standard and stock, just like the engineering change in lesson 1. The technical lead approves the part. The project lead reschedules the work.",
    "試產的比例是 3 ÷ 40 = 7.5%。假設每台出問題的機率真的是 7.5%，而且互不影響，那麼抽 5 台全部正常的機率是 0.925 × 0.925 × 0.925 × 0.925 × 0.925，約 68%。也就是說，即使有這個問題，5 台樣機仍有大約 2/3 的機會完全看不出來。這是教學估算，因為兩次測試的溫度並不相同。",
    "In the pilot, 3 ÷ 40 = 7.5% failed. Suppose each unit really has a 7.5% chance of failing, independent of the others. The chance that 5 units all work is 0.925 × 0.925 × 0.925 × 0.925 × 0.925, or about 68%. So even with this problem, 5 prototypes would show nothing about 2/3 of the time. This is a teaching estimate, because the 2 tests were run at different temperatures."
   ],
