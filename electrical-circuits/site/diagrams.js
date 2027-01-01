@@ -101,3 +101,6 @@ default:throw Error('Unknown figure')
 }
 return {statement,guide,options,note,svg,title:L(chartNames[m][g])}
 }
+
+// In lesson 5, diagram 2, a new day returns the second choice to its first option.
+function choiceMade(unit,fig,state,row){if(unit===4&&fig===1&&row===0)state[1]=0}

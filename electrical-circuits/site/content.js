@@ -1,5 +1,140 @@
-const course = [
+"use strict";
+const meta={
+ "code": "EC01",
+ "store": "el.ec.integration.03",
+ "number": "01",
+ "film": "https://youtu.be/6ZZEsR9hIvA",
+ "animation": "../animation/Preview.html",
+ "title": "電路學~Electrical Circuits",
+ "lead": "從 5 個工作問題開始~5 questions for your next review",
+ "intro": "展示時，螢幕突然暗了，裝置自己重新開機。3 個工作日後要開審查會。身為產品或專案經理，你會先問工程師什麼？~The screen goes dark during a demo. The device restarts on its own. With 3 working days until the review, what would you ask the engineers as a product or project manager?",
+ "coverAlt": "桌上型環境監測器，螢幕顯示溫度與濕度。~Desktop environmental monitor showing temperature and humidity.",
+ "caseTitle": "裝置為什麼會自己重新開機？~Why did the device restart on its own?",
+ "caseIntro": "你負責一台能顯示室內環境資訊的小裝置。展示時，螢幕暗了一下，裝置接著自己重新開機。3 個工作日後要開審查會。先讀團隊交給你的資料，想想還需要問什麼。~Your environmental monitor briefly goes dark and restarts on its own during a demonstration. The review is in 3 working days. Read the team’s records and consider what to ask next.",
+ "terms": [
+  "SI · International System of Units · 國際單位制",
+  "DC · Direct current · 直流",
+  "AC · Alternating current · 交流",
+  "RC · Resistor–capacitor · 電阻電容",
+  "RMS · Root mean square · 均方根值",
+  "CSV · Comma-separated values · 逗號分隔值"
+ ],
+ "lessons": [
+  {
+   "name": "讀懂規格~Read ratings",
+   "long": "電學基本量與規格判讀~Electrical quantities and ratings",
+   "minutes": 90,
+   "side": "先看懂標籤，再看數字~Read the label before the figures",
+   "caseTitle": "先讀懂 3 份資料~Read the 3 records",
+   "case": [
+    "產品需求｜要符合什麼？~Requirement · What is needed?",
+    "裝置需要 5 伏特的供電，允許 4.75 到 5.25 伏特。一般使用時，預計需要 400 毫安培的電流。~The device needs 5 volts, with an allowed range of 4.75 to 5.25 volts. Normal draw is estimated at 400 milliamperes.",
+    "電源標籤｜能提供多少？~Supply label · What can it provide?",
+    "標籤寫著 5 伏特、1 安培。1 安培是電源在特定條件下可供應的電流。供應商還沒附上這些條件。~The label reads 5 volts and 1 ampere. The supplier still needs to specify when the supply can deliver 1 ampere.",
+    "測試紀錄｜實際量到多少？~Test log · What was measured?",
+    "測試員記錄了 0.40 安培，等於 400 毫安培。紀錄沒寫當時的工作模式，也沒寫量的是整台裝置或某個模組。~The tester recorded 0.40 amperes, or 400 milliamperes. The mode and whether the reading covers one module or the whole device are missing."
+   ],
+   "records": [
+    0
+   ],
+   "fig": 2
+  },
+  {
+   "name": "電流怎麼走~Trace the path",
+   "long": "電路結構與基本定律~Circuit structure and laws",
+   "minutes": 120,
+   "side": "追蹤螢幕的供電路徑~Trace the power path to the display",
+   "caseTitle": "電流走哪些路？~Where does current flow?",
+   "case": [
+    "4 個模組共用同一個電源~4 modules share a supply",
+    "電源分成 4 路，分別供電給感測、控制、顯示和無線傳輸模組。電流最後沿著共用的線路回到電源。~The supply feeds 4 branches, one each for the sensor, controller, display and radio. All share a return wire.",
+    "一般使用時的電流~Current in normal use",
+    "感測 40、控制 120、顯示 180、無線傳輸 60，單位都是毫安培。~Sensor 40, controller 120, display 180 and radio 60, all in milliamperes.",
+    "假設 4 個模組同時最忙~If all 4 peak together",
+    "感測 60、控制 180、顯示 250、無線傳輸 410，單位都是毫安培。這是估算用的假設。~Sensor 60, controller 180, display 250 and radio 410 milliamperes. Simultaneous peaks are an assumption."
+   ],
+   "records": [
+    0,
+    1
+   ],
+   "fig": 2
+  },
+  {
+   "name": "電夠用嗎？~Enough power?",
+   "long": "功率、能量與設計裕度~Power, energy and margins",
+   "minutes": 120,
+   "side": "還能不能調亮螢幕？~Can the display get brighter?",
+   "caseTitle": "調亮螢幕的影響~A brighter display",
+   "case": [
+    "想讓畫面更亮~A brighter display",
+    "顯示模組最忙時會從 250 增加到 310 毫安培。無線傳輸次數也會變成原來的 2 倍。~The display peak rises from 250 to 310 milliamperes. The radio will send data twice as often (×2).",
+    "還缺哪些資訊？~What is missing?",
+    "我們暫時沿用原本 410 毫安培的無線傳輸峰值。每次傳輸多久？與螢幕最耗電的時段有沒有重疊？一般使用時的需求也還不知道。~For now, assume the radio still peaks at 410 milliamperes. How long does each burst last? Does it overlap peak display use? Revised normal demand is unknown."
+   ],
+   "records": [
+    0,
+    1,
+    2
+   ],
+   "fig": 0
+  },
+  {
+   "name": "看懂波形~Read a trace",
+   "long": "時間特性與波形判讀~How signals change over time",
+   "minutes": 120,
+   "side": "放大看這 2 毫秒~Zoom in on those 2 milliseconds",
+   "caseTitle": "電壓變化紀錄~Voltage event log",
+   "case": [
+    "電源端和裝置端的電壓~Supply and device voltages",
+    "電源端為 5.00 伏特。裝置端在一般模式量到 4.90 伏特，最忙時穩定後為 4.78 伏特。這些是改設計前的紀錄。~The source is at 5.00 volts. The original device sees 4.90 volts in normal use and 4.78 volts after settling at peak demand.",
+    "電壓變化紀錄~Voltage event log",
+    "從電壓降到 4.75 伏特開始計時。過了 0.7 毫秒，最低量到 4.65 伏特。到第 2 毫秒才回升到 4.75 伏特。~Start when voltage falls to 4.75 volts. It reaches 4.65 volts at 0.7 milliseconds and returns to 4.75 volts at 2 milliseconds.",
+    "還不能確定什麼？~What remains uncertain?",
+    "無線傳輸和裝置重新開機的紀錄來自不同系統，兩邊沒有先對時，也還沒取得完整波形與暫態規格。~Radio and restart logs are not synchronised. The full trace and transient limits are missing."
+   ],
+   "records": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fig": 3
+  },
+  {
+   "name": "能結案嗎？~Close the issue?",
+   "long": "工程證據與問題驗收~Evidence and issue closure",
+   "minutes": 150,
+   "side": "改善之後，可以結案嗎？~Can we close the issue?",
+   "caseTitle": "修改前後的測試~Before and after the changes",
+   "case": [
+    "修改前｜舊供電零件、舊韌體~First round · Old power component and old firmware",
+    "團隊測試了 20 次，其中有 3 次遇到裝置自己重新開機的情況。這裡說的韌體，就是控制裝置運作的程式。~The device restarted on its own in 3 of 20 tests. Firmware is the software that controls the device.",
+    "修改後｜新供電零件、新韌體~Second round · New power component and new firmware",
+    "換了供電零件，也更新了韌體。團隊又測了 10 次，裝置都沒再自己重新開機。究竟是哪一項改動有幫助？目前還無法判斷。~No restarts were observed in 10 tests. Both the power component and the firmware changed, so we cannot isolate which change helped.",
+    "再過 3 個工作日就要審查~Review in 3 working days",
+    "請硬體、韌體及測試人員補齊資料。技術主管確認是否符合規格，專案主管決定後續時程。~Ask hardware, firmware and test leads for evidence. Technical leads assess compliance. Project leads decide timing."
+   ],
+   "records": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "fig": 2
+  }
+ ]
+};
+const course=[
  {
+  "heads": [
+   "會議上的問題~At the meeting",
+   "從哪裡看起？~Where to start",
+   "工程師在說什麼？~What the terms mean",
+   "回到這台裝置~Back to the device",
+   "帶回會議室~At the next review",
+   "動手算算看~Work it out"
+  ],
   "body": [
    "會議上，工程師說：「電源標示可以供應 1 安培，但裝置只用了 0.40 安培。」數字不一樣，需要重測嗎？先看看標籤和測試紀錄各自代表什麼。",
    "An engineer tells you the supply is rated for 1 ampere, but the device draws only 0.40 amperes. Do you need to repeat the test? First ask what each number means.",
@@ -14,6 +149,7 @@ const course = [
    "1 安培等於 1,000 毫安培（mA）。把 400 除以 1,000，就知道 400 mA 等於 0.40 A。再看電壓，5 V ±5% 表示可以比 5 伏特高或低 0.25 伏特（5 × 0.05）。所以容許範圍是 4.75 到 5.25 伏特。",
    "1 ampere equals 1,000 milliamperes (mA). Divide 400 by 1,000 to convert 400 mA to 0.40 A. For a rating of 5 V ±5%, the voltage may differ from 5 volts by 0.25 volts (5 × 0.05) in either direction. The allowed range is 4.75 to 5.25 volts."
   ],
+  "extra": "先認得兩個容易混淆的單位。瓦特（W）說明用電有多快，瓦特小時（Wh）說明一段時間總共用多少。穩定直流下，5 伏特乘 0.4 安培就是 2 瓦特，持續 1 小時共用 2 瓦特小時。~Watts (W) measure how fast energy is used. Watt-hours (Wh) measure the total over time. With steady direct current, 5 volts times 0.4 amperes is 2 watts, using 2 watt-hours in 1 hour.",
   "cards": [
    [
     [
@@ -98,6 +234,40 @@ const course = [
      "5 伏特是標示的目標值。還要看規格允許多少偏差，以及在哪些條件下適用。",
      "5 volts is a nominal target. Check the allowed variation and the conditions that apply."
     ]
+   ]
+  ],
+  "terms": [
+   [
+    "電壓~Voltage",
+    "兩點之間的電位差，單位是伏特（V）。~The difference in electrical potential between 2 points, measured in volts (V)."
+   ],
+   [
+    "電流~Current",
+    "電荷流動的快慢，單位是安培（A）。1 安培等於 1,000 毫安培（mA）。~How fast electric charge flows, measured in amperes (A). 1 ampere is 1,000 milliamperes (mA)."
+   ],
+   [
+    "電阻~Resistance",
+    "電流通過時受到的阻礙，單位是歐姆（Ω）。~How strongly a part opposes current, measured in ohms (Ω)."
+   ],
+   [
+    "功率~Power",
+    "用電的快慢，單位是瓦特（W）。~How fast energy is used, measured in watts (W)."
+   ],
+   [
+    "能量~Energy",
+    "一段時間總共用了多少電，常用瓦特小時（Wh）表示。~The total used over a period of time, often given in watt-hours (Wh)."
+   ],
+   [
+    "標示值~Rated value",
+    "標籤或規格列出的數值，只在指定條件下成立。~A figure on a label or data sheet. It applies only under the stated conditions."
+   ],
+   [
+    "容許範圍~Tolerance",
+    "實際數值可以偏離目標值多少，例如 ±5%。~How far the actual value may differ from the target, such as ±5%."
+   ],
+   [
+    "工作模式~Operating mode",
+    "裝置當時在做什麼，例如待機、螢幕開啟或傳送資料。~What the device is doing at the time, such as standing by, showing a screen or sending data."
    ]
   ],
   "quiz": [
@@ -251,9 +421,28 @@ const course = [
      "No. The log doesn’t say which features were active."
     ]
    }
-  ]
+  ],
+  "task": {
+   "title": "你的任務~Your task",
+   "intro": [
+    "同事說：「量到的數字跟預估一樣，可以通過了吧？」請你回覆同事，並寫出還想確認的 2 件事。~A colleague says the reading matches the estimate. How would you respond? Name 2 things to check."
+   ],
+   "tables": [],
+   "steps": [],
+   "hints": [
+    "兩個數字確實一樣。先請測試同事確認當時螢幕是否開啟，以及量的是整台裝置還是單一模組。再請供應商補上電源的適用條件。~The figures match. Ask whether the screen was on and whether the reading covers the whole device or just one module. Ask the supplier for the rating conditions."
+   ]
+  }
  },
  {
+  "heads": [
+   "會議上的問題~At the meeting",
+   "從哪裡看起？~Where to start",
+   "工程師在說什麼？~What the terms mean",
+   "回到這台裝置~Back to the device",
+   "帶回會議室~At the next review",
+   "動手算算看~Work it out"
+  ],
   "body": [
    "螢幕熄了，感測器卻還在回報資料。這有可能嗎？先請工程師在圖上指給你看，螢幕和感測器各自從哪裡取電。",
    "The screen is dark, but the sensor is still reporting. Is that possible? Ask the engineer to trace how each part gets power.",
@@ -268,6 +457,7 @@ const course = [
    "電阻表示元件阻礙電流的程度，單位是歐姆（Ω）。電阻固定時，用電壓除以電阻就能算出電流。把 2 個 3 Ω 的電阻串聯，總電阻為 6 Ω，接上 6 V 電源，電流為 1 A。改成並聯，每個電阻兩端都有 6 V，各流過 2 A，合計 4 A。",
    "Resistance measures opposition to current in ohms (Ω). For a fixed resistance, divide voltage by resistance to get current. With 2 resistors of 3 Ω each in series, the total is 6 Ω. A 6 V supply gives 1 A. In parallel, each resistor sees 6 V and draws 2 A, for a total of 4 A."
   ],
+  "extra": "電流分流後，各路加起來等於原本流進來的電流。電壓也可以分段檢查，像 5 伏特送出，若配線上降了 0.22 伏特，裝置兩端就剩 4.78 伏特。~The currents leaving a junction add up to the current entering it. For voltage, a 5-volt supply with 0.22 volts lost on the wiring leaves 4.78 volts at the device.",
   "cards": [
    [
     [
@@ -380,6 +570,44 @@ const course = [
      "在分岔點，流進和流出的總電流相等。繞一圈，電壓升高和降低的合計應互相抵消。",
      "At a junction, total inflow equals total outflow. Around a loop, voltage rises balance drops."
     ]
+   ]
+  ],
+  "terms": [
+   [
+    "負載~Load",
+    "電路中使用能量的部分，例如螢幕和感測器。~A part of the circuit that uses energy, such as a display or sensor."
+   ],
+   [
+    "節點~Node",
+    "電流分開或會合的地方。~A point where current divides or joins."
+   ],
+   [
+    "支路~Branch",
+    "從節點分出去的一條路徑，也叫電路分支。~One of the paths that leave a node."
+   ],
+   [
+    "迴路~Loop",
+    "從起點出發，最後回到起點的完整路徑。~A complete path that returns to where it started."
+   ],
+   [
+    "串聯~Series",
+    "元件前後相接，中間沒有分岔，流過的電流相同。~Parts joined end to end with no branches, so the same current flows through each."
+   ],
+   [
+    "並聯~Parallel",
+    "元件接在同一對供電點上，兩端電壓相同，各有自己的電流路徑。~Parts connected across the same 2 points. They share the same voltage, and each has its own path for current."
+   ],
+   [
+    "開路~Open circuit",
+    "路徑中斷，電流無法通過。~A break in the path that stops the current."
+   ],
+   [
+    "短路~Short circuit",
+    "意外形成低電阻的路徑，可能造成過大的電流。~An unintended low-resistance path that can carry too much current."
+   ],
+   [
+    "歐姆定律~Ohm’s law",
+    "電阻固定時，電流等於電壓除以電阻。~When resistance is fixed, current equals voltage divided by resistance."
    ]
   ],
   "quiz": [
@@ -583,9 +811,28 @@ const course = [
      "Subtract the wiring drop to get the device voltage. 5.00 V − 0.22 V = 4.78 V."
     ]
    }
-  ]
+  ],
+  "task": {
+   "title": "你的任務~Your task",
+   "intro": [
+    "找出螢幕的電流從哪裡來、從哪裡回去。如果螢幕熄了，你會先問哪 3 個問題？~Trace the current through the display. What 3 questions would you ask if it went dark?"
+   ],
+   "tables": [],
+   "steps": [],
+   "hints": [
+    "從電源正端經螢幕，再沿共用回線回到負端。其他功能正常嗎？螢幕兩端量到多少伏特？當時哪個模組正在工作？~Trace from positive through the display and back to negative. Do other functions work? What voltage is across the display? Which modules were active?"
+   ]
+  }
  },
  {
+  "heads": [
+   "會議上的問題~At the meeting",
+   "從哪裡看起？~Where to start",
+   "工程師在說什麼？~What the terms mean",
+   "回到這台裝置~Back to the device",
+   "帶回會議室~At the next review",
+   "動手算算看~Work it out"
+  ],
   "body": [
    "產品團隊想把螢幕調亮。供應商說電源「還有餘裕」，你會怎麼確認？可以先問：「平常夠用，那螢幕最亮、裝置又在傳送資料的時候呢？」",
    "The team wants a brighter display. The supplier says there’s capacity to spare. Ask, “Will there still be enough when the screen is at its brightest and the device is transmitting?”",
@@ -600,6 +847,7 @@ const course = [
    "先算剩餘比例。40 ÷ 1,000 = 4%。穩定直流下，伏特乘安培得到瓦特，所以 5 × 0.96 = 4.8 W。若固定使用 2 W，持續 3 小時就是 6 Wh。導線也有電阻，造成電壓降低。以 0.8 A、0.25 Ω 為例，壓降為 0.8 × 0.25 = 0.20 V，損耗為 0.8 × 0.20 = 0.16 W。",
    "Divide 40 by 1,000 to get 4%. For steady direct current, volts times amperes give watts, so 5 × 0.96 gives 4.8 W. A constant 2 W over 3 hours uses 6 Wh. Wiring resistance also causes a voltage drop. At 0.8 A through 0.25 Ω, the drop is 0.8 × 0.25 = 0.20 V and the loss is 0.8 × 0.20 = 0.16 W."
   ],
+  "extra": "有些報告會把電流寫成毫安培。代入以安培計算的公式前，先除以 1,000。~If a report gives milliamperes, divide by 1,000 to calculate in amperes.",
   "cards": [
    [
     [
@@ -684,6 +932,32 @@ const course = [
      "還要看規格怎麼訂，以及需求突然增加時，裝置端的電壓是否仍符合要求。",
      "Check the requirements and verify the device voltage when demand rises suddenly."
     ]
+   ]
+  ],
+  "terms": [
+   [
+    "額定容量~Rated capacity",
+    "電源在指定條件下能供應的最大電流或功率。~The most current or power a supply can deliver under stated conditions."
+   ],
+   [
+    "工作電流~Operating current",
+    "裝置在某個工作模式下實際使用的電流。~The current a device actually draws in a given mode."
+   ],
+   [
+    "峰值電流~Peak current",
+    "短時間內出現的最高電流。還要問持續多久、多常出現。~The highest current reached for a short time. Ask how long it lasts and how often it happens."
+   ],
+   [
+    "功率預算~Power budget",
+    "列出共用同一電源的模組各需要多少電，再和電源的供應能力比較。~A list of what each module on a shared supply needs, compared with what the supply can deliver."
+   ],
+   [
+    "電壓降~Voltage drop",
+    "電流通過有電阻的導線或零件時，損失的電壓。~The voltage lost when current passes through a wire or part with resistance."
+   ],
+   [
+    "設計裕度~Design margin",
+    "供應能力或規格上限，與實際需求之間保留的空間。~The room left between what is needed and what the supply or limit allows."
    ]
   ],
   "quiz": [
@@ -887,9 +1161,28 @@ const course = [
      "Not yet. Check how current varies during transmission, whether peaks overlap and how much current normal use now requires."
     ]
    }
-  ]
+  ],
+  "task": {
+   "title": "你的任務~Your task",
+   "intro": [
+    "產品團隊想調亮螢幕。請用一句話說明剩多少供電空間，再說明希望先排入哪項測試。~The team wants a brighter screen. Describe spare capacity and the test you would schedule first."
+   ],
+   "tables": [],
+   "steps": [],
+   "hints": [
+    "以目前估計，供電餘量從 10% 降到 4%。請先確認最亮的時刻是否剛好也在無線傳輸，再決定是否調整時程。~Estimated spare capacity falls from 10% to 4%. Check whether peak brightness coincides with transmission before changing the schedule."
+   ]
+  }
  },
  {
+  "heads": [
+   "會議上的問題~At the meeting",
+   "從哪裡看起？~Where to start",
+   "工程師在說什麼？~What the terms mean",
+   "回到這台裝置~Back to the device",
+   "帶回會議室~At the next review",
+   "動手算算看~Work it out"
+  ],
   "body": [
    "測試報告說：「平均電壓在規格範圍內。」可是裝置偶爾還是會自己重新開機。這兩件事可能同時發生嗎？把時間軸放大，看看平均值裡藏了什麼。",
    "The report says the average voltage is within limits, yet the device occasionally restarts on its own. Can both be true? Zoom in on the timeline to see what the average might hide.",
@@ -897,13 +1190,14 @@ const course = [
    "A voltage waveform shows time along the horizontal axis and voltage on the vertical axis. 1 millisecond (ms) equals 0.001 seconds. Find the minimum, then check when the voltage fell below the limit and when it recovered.",
    "短暫的變動稱為暫態。穩定後的讀值叫穩態值。電容器和電感器都是能儲存能量的元件，會影響電路在切換時的反應。先記住電容要看電壓，電感要看電流。",
    "A short-lived response is a transient. A settled reading is a steady-state value. Capacitors and inductors store energy and affect how circuits respond to switching. Track voltage for a capacitor and current for an inductor.",
-   "原設計一般下限是 4.75 伏特。這次最低量到 4.65 伏特，低於下限約 2 毫秒。數據告訴我們有短暫下降。要判定這次下降是否能接受，仍要查產品允許多低、能持續多久。",
+   "原設計一般下限是 4.75 伏特。這次最低量到 4.65 伏特，低於下限約 2 毫秒。紀錄顯示電壓曾短暫下降。要判定這次下降是否能接受，仍要查產品允許多低、能持續多久。",
    "The general lower limit is 4.75 volts. The minimum was 4.65 volts, with about 2 milliseconds below the limit. To judge acceptability we still need the permitted depth and duration.",
    "「量電壓的儀器和記錄裝置重新開機時間的系統，有沒有先對時？」若兩份紀錄沒有對時，連哪件事先發生都還不確定。",
    "“Did the voltage and restart logs share a clock?” Without aligned clocks, even the order of events is uncertain.",
    "波形重複 1 次所需的時間叫週期。每秒重複的次數是頻率，單位為赫茲（Hz）。週期為 1 毫秒，頻率就是 1,000 Hz。純正弦波若以 0 伏特為中心，整個週期的平均值為 0，有效值為峰值除以 √2。再看簡單的電阻電容充電電路，電阻乘以電容量就是時間常數。從 0 伏特開始，接上固定電壓後，經過 1 個時間常數就會達到最終電壓的 63.2% 左右。",
    "A period is the time for 1 cycle. Frequency counts cycles per second in hertz (Hz). A period of 1 millisecond gives 1,000 Hz. A pure sine centred on 0 volts averages 0 over a full cycle. Its effective value is the peak divided by √2. In a simple charging circuit, resistance times capacitance gives the time constant. Starting at 0 volts with a constant supply, the capacitor reaches about 63.2% of its final voltage after 1 time constant."
   ],
+  "extra": "正弦波是一種平滑、規律起伏的波形。有效值用來比較在同一電阻上產生相同平均熱功率的直流電壓。電容量的單位是法拉，1 微法拉等於 0.000001 法拉。~A sine wave rises and falls smoothly. Effective voltage gives the same average heating in a fixed resistor as the equivalent direct voltage. Capacitance is measured in farads. 1 microfarad equals 0.000001 farads.",
   "cards": [
    [
     [
@@ -1016,6 +1310,56 @@ const course = [
      "漣波是反覆出現的小幅起伏。電壓驟降是短時間內明顯下降，要記下最低點和持續時間。",
      "Ripple is a small recurring variation. A dip is a brief drop. Record its minimum and duration."
     ]
+   ]
+  ],
+  "terms": [
+   [
+    "直流~Direct current (DC)",
+    "方向不變的電流，大小仍可能改變。~Current that flows in one direction. Its size may still vary."
+   ],
+   [
+    "交流~Alternating current (AC)",
+    "方向會來回變換的電流。圖中繞著平均值上下擺動的部分，叫交流成分。~Current that changes direction back and forth. On a graph, the part that swings around the average is the AC component."
+   ],
+   [
+    "波形~Waveform",
+    "電壓或電流隨時間變化的圖形。~A graph of voltage or current over time."
+   ],
+   [
+    "暫態~Transient",
+    "切換或變動時出現的短暫變化。~A short-lived change when something switches or varies."
+   ],
+   [
+    "穩態~Steady state",
+    "短暫變化結束後的穩定狀態。~The settled condition after the short-lived change is over."
+   ],
+   [
+    "電容器~Capacitor",
+    "儲存能量的元件。電流有限時，兩端電壓不能瞬間跳變。~A part that stores energy. With finite current, the voltage across it cannot jump."
+   ],
+   [
+    "電感器~Inductor",
+    "儲存能量的元件。兩端電壓有限時，流過的電流不能瞬間跳變。~A part that stores energy. With finite voltage, the current through it cannot jump."
+   ],
+   [
+    "週期與頻率~Period and frequency",
+    "週期是波形重複 1 次的時間。頻率是每秒重複的次數，單位是赫茲（Hz）。~Period is the time for one full cycle. Frequency is the number of cycles per second, measured in hertz (Hz)."
+   ],
+   [
+    "有效值~Root mean square (RMS)",
+    "在相同電阻上，能產生相同平均熱功率的直流電壓或電流。~The direct voltage or current that gives the same average heating in the same resistor."
+   ],
+   [
+    "時間常數~Time constant",
+    "電阻乘以電容量。從 0 伏特充電時，經過 1 個時間常數，約達到最終電壓的 63.2%。~Resistance multiplied by capacitance. Charging from 0 volts reaches about 63.2% of the final voltage after 1 time constant."
+   ],
+   [
+    "漣波~Ripple",
+    "反覆出現的小幅電壓起伏。~Small, repeated changes in voltage."
+   ],
+   [
+    "電壓驟降~Voltage dip",
+    "電壓在短時間內明顯下降。要記下最低點和持續時間。~A sharp, short fall in voltage. Record the lowest point and how long it lasts."
    ]
   ],
   "quiz": [
@@ -1219,9 +1563,28 @@ const course = [
      "No. The clocks weren’t synchronised, and we lack a comparison under matching conditions."
     ]
    }
-  ]
+  ],
+  "task": {
+   "title": "你的任務~Your task",
+   "intro": [
+    "請向沒有看到波形的同事說明，電壓降到多低、持續多久，以及還缺什麼資料。~Describe the lowest voltage, duration and missing evidence to a colleague who cannot see the trace."
+   ],
+   "tables": [],
+   "steps": [],
+   "hints": [
+    "最低量到 4.65 伏特，低於一般下限約 2 毫秒。還需要完整紀錄、儀器設定、對時資料，以及短暫下降的容許條件。~The minimum was 4.65 volts, with about 2 milliseconds below the general limit. Request the full trace, settings, timing alignment and transient limits."
+   ]
+  }
  },
  {
+  "heads": [
+   "會議上的問題~At the meeting",
+   "從哪裡看起？~Where to start",
+   "工程師在說什麼？~What the terms mean",
+   "回到這台裝置~Back to the device",
+   "帶回會議室~At the next review",
+   "動手算算看~Work it out"
+  ],
   "body": [
    "工程師說：「換了供電零件後，我們連續測了 10 次，裝置都沒再自己重新開機。」這是好消息。下一句可以問：「除了供電零件，還改了什麼？」",
    "An engineer says, “We changed a power component and ran 10 tests. The device didn’t restart on its own in any of them.” That’s encouraging. Now ask, “What else changed?”",
@@ -1236,6 +1599,7 @@ const course = [
    "量測值也有不確定性。獨立練習中，若 4.76 伏特的讀值上下各留 0.02 伏特，可能的判讀區間是 4.74 到 4.78 伏特。若事先約定整段都要達到 4.75 伏特，就無法依這條規則通過。這條練習用的規則，不能拿來判定前面提到的短暫壓降是否合格。",
    "Measurements have uncertainty. In a separate exercise, 4.76 volts with an interval of ±0.02 volts spans 4.74 to 4.78 volts. If the entire interval must reach 4.75 volts, this fails that rule. The exercise does not set a transient limit for the restart case."
   ],
+  "extra": "先查團隊事先同意的判定方式，再比較數字。請勿用練習門檻直接判定真實產品。~Agree on the decision rule first. The practice threshold does not qualify a real product.",
   "cards": [
    [
     [
@@ -1348,6 +1712,44 @@ const course = [
      "在看結果之前，先約定怎麼測、怎樣算通過，以及誰負責核定。",
      "Before reviewing results, agree on how to test, what counts as a pass and who signs off."
     ]
+   ]
+  ],
+  "terms": [
+   [
+    "韌體~Firmware",
+    "裝在裝置裡、控制裝置運作的程式。~The program inside a device that controls how it works."
+   ],
+   [
+    "量測點~Measurement point",
+    "量測時接觸的 2 個位置，包括拿來當基準的那一端。~The 2 places where a reading is taken, including the reference point."
+   ],
+   [
+    "量測不確定度~Measurement uncertainty",
+    "量測結果可能的誤差範圍，例如 ±0.02 伏特。~The range within which a reading may be off, such as ±0.02 volts."
+   ],
+   [
+    "假說~Hypothesis",
+    "對原因的解釋，還需要用證據檢驗。~A possible explanation that still has to be tested against evidence."
+   ],
+   [
+    "假設~Assumption",
+    "分析或估算時，先當作成立的條件。~A condition treated as true for an analysis or estimate."
+   ],
+   [
+    "對照測試~Controlled comparison",
+    "其他條件保持相同，一次只改變一項，再比較結果。~A test that changes one thing at a time and keeps everything else the same."
+   ],
+   [
+    "根本原因~Root cause",
+    "真正引發問題的原因，要能說明問題怎麼發生，並排除其他解釋。~What actually caused the problem. It must explain how the problem happened and rule out other explanations."
+   ],
+   [
+    "驗證~Verification",
+    "用測試或其他證據，確認是否符合規格。~Using tests or other evidence to confirm that a specification is met."
+   ],
+   [
+    "驗收標準~Acceptance criteria",
+    "看結果之前先約定的通過條件。~The conditions for passing, agreed before the results are known."
    ]
   ],
   "quiz": [
@@ -1551,6 +1953,17 @@ const course = [
      "Keep the issue open. Confirm how far and how long the voltage may dip, then get synchronised records from comparable tests."
     ]
    }
-  ]
+  ],
+  "task": {
+   "title": "你的任務~Your task",
+   "intro": [
+    "3 個工作日後要開會。你會建議結案嗎？請說明理由、誰來補資料，以及資料來不及時，哪個決定要等。~The review is in 3 working days. Would you close the issue? Give reasons, owners and the decision that may need to wait."
+   ],
+   "tables": [],
+   "steps": [],
+   "hints": [
+    "我建議先保留議題。第 1 天請工程團隊確認短暫壓降的限制，第 2 天追蹤同樣韌體下的比較結果。第 3 天若資料仍不足，請主管延後依賴這項驗收的決定。~Keep the issue open. Ask engineers for transient limits on day 1 and check matched comparisons on day 2. If evidence is still missing on day 3, defer decisions that rely on acceptance."
+   ]
+  }
  }
 ];
