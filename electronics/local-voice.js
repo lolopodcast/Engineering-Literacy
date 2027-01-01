@@ -5,14 +5,23 @@ const LocalVoice = (() => {
   // Some browsers load the voice list only after the first request.
   try { synth?.getVoices(); } catch {}
   const key = v => JSON.stringify([v.voiceURI,v.name,v.lang]);
+  // Android writes a Taiwan voice as zh_TW_#Hant, and some phones use three-letter codes such as zho-TWN.
+  function tag(v) {
+    const parts = String(v.lang).split(/[-_]/).filter(x => x && !/^#|^Han[st]$/i.test(x));
+    const language = {zho:"zh",chi:"zh",cmn:"zh",eng:"en"}[parts[0]?.toLowerCase()] || parts[0];
+    const region = {TWN:"TW",GBR:"GB",USA:"US"}[parts[1]?.toUpperCase()] || parts[1];
+    return region ? language + "-" + region : language || "";
+  }
+  // On Android, pausing stops the voice for good and it cannot resume.
+  const android = /Android/i.test(navigator.userAgent);
   function voices() {
     if (!synth || !window.SpeechSynthesisUtterance) return [];
     try { return synth.getVoices().filter(v => v.name); } catch { return []; }
   }
   function available() {
-    const locale = english ? /^en[-_](GB|US)$/i : /^zh[-_](Hant[-_])?TW$/i;
+    const locale = english ? /^en-(GB|US)$/i : /^zh-TW$/i;
     return voices().filter(v => v.localService === true &&
-      locale.test(v.lang) && !/\b(online|cloud|remote)\b|線上|雲端/i.test(v.name));
+      locale.test(tag(v)) && !/\b(online|cloud|remote)\b|線上|雲端/i.test(v.name));
   }
   // Chrome's online British male voice. The text is sent to Google, so ask first.
   function onlineVoice() {
@@ -27,7 +36,7 @@ const LocalVoice = (() => {
     let list = available();
     // English: British voices first, then local American voices.
     if (english) {
-      const british = list.filter(v => /^en[-_]GB$/i.test(v.lang));
+      const british = list.filter(v => /^en-GB$/i.test(tag(v)));
       if (british.length) list = british;
     }
     const local = list.find(preferred) || list.find(v => v.default) || list[0];
@@ -61,7 +70,7 @@ const LocalVoice = (() => {
     try {
       const u = new SpeechSynthesisUtterance(spoken(text));
       u.voice = current;
-      u.lang = current.lang;
+      u.lang = tag(current);
       u.rate = english ? 0.9 : 1;
       if (u.voice !== current) return fail();
       active = {u, text, voice: current, done, fail};
@@ -75,8 +84,8 @@ const LocalVoice = (() => {
   }
   function pause() {
     if (!active) return;
-    if (active.voice.localService === true) return synth.pause();
-    // Online voices may not resume reliably. Stop now and repeat the sentence on resume.
+    if (active.voice.localService === true && !android) return synth.pause();
+    // Online and Android voices may not resume reliably. Stop now and repeat the sentence on resume.
     const sentence = active;
     cancel();
     held = sentence;
@@ -89,5 +98,18 @@ const LocalVoice = (() => {
     }
     if (active || synth?.paused) synth.resume();
   }
-  return {setLanguage, selected, speak, cancel, pause, resume};
+  // Say why narration is unavailable, in Chinese and English.
+  function reason() {
+    if (!synth || !window.SpeechSynthesisUtterance || !voices().length) return [
+      "這個瀏覽器目前沒有可用的朗讀聲線。如果是從 Messenger 或 LINE 開啟，請改用 Chrome 或 Safari。",
+      "This browser has no voice available. If you opened this page inside Messenger or LINE, use Chrome or Safari instead."];
+    return english
+      ? ["這台裝置沒有可用的英文聲線。請在系統的文字轉語音設定中安裝英文語音。","This device has no suitable English voice. Install one in its text-to-speech settings."]
+      : ["這台裝置沒有可用的臺灣中文聲線。請在系統的文字轉語音設定中安裝「中文（台灣）」語音。","This device has no Taiwan Chinese voice. Install Chinese (Taiwan) in its text-to-speech settings."];
+  }
+  // Names and codes of the Chinese and English voices, for checking a device.
+  function list() {
+    return voices().filter(v => /^(zh|cmn|zho|chi|en)/i.test(v.lang)).map(v => v.name + "［" + v.lang + "］");
+  }
+  return {reason, list, setLanguage, selected, speak, cancel, pause, resume};
 })();
