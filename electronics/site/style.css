@@ -219,3 +219,7 @@ html{font-size:118.75%}
 /* Glossary */
 .unitHead{align-items:center;gap:12px;margin-bottom:12px}.unitHead h2{margin-bottom:0;min-width:0}.unitHead button{flex:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .glossary{margin:6px 0 14px}.glossary dt{font-weight:700;margin-top:13px}.glossary dt span{font-weight:500;color:var(--red);margin-left:4px;font-size:.9em}.glossary dd{margin:2px 0 0;line-height:1.65}
+/* v0.3: keep the series name whole when a phone enlarges the text */
+#bar .brand{width:auto;max-width:none;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+#bar .tools{flex:none}
+.voices{font-size:.75rem;color:var(--muted)}

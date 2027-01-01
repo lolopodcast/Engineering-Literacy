@@ -3,6 +3,8 @@
 function filmReady(){return Boolean(meta.film)}
 function filmLink(kind,mark){return filmReady()?'<a class="'+kind+'" href="'+meta.film+'" target="_blank" rel="noopener noreferrer">'+mark+t('觀看導覽影片（YouTube）','Watch the overview (YouTube)')+'</a>':''}
 function motionLink(kind,mark){return meta.animation?'<a class="'+kind+'" href="'+meta.animation+'">'+mark+t('觀看導覽動畫','Watch the overview animation')+'</a>':''}
+// The series home page lists every course.
+const hub='https://lolopodcast.github.io/Engineering-Literacy/';
 const $=id=>document.getElementById(id),panel=$('panel'),conf=meta.store,sizes=course.map(m=>m.quiz.length),quizCount=sizes.reduce((a,b)=>a+b,0),quizStart=i=>sizes.slice(0,i).reduce((a,b)=>a+b,0);
 let lang=0,dark=false,unit=0,fig=0,state=[],card=0,flipped=[false,false],page=0,q=0,marked=-1,filter=false,list=[],timer,mode='',stamp=0,speaking=false,paused=false;
 let record=Array(quizCount).fill(0),local=true;
@@ -29,10 +31,10 @@ function updateProgress(){
  document.querySelectorAll('[data-count]').forEach(e=>e.textContent=tabCount(Number(e.dataset.count)))
 }
 const rights=()=>t('僅供內部學習與審閱。請尊重著作權，保留依法使用的權利。','For internal study and review. Respect copyright. Lawful uses remain permitted.');
-function notify(v){
+function notify(v,ms=2600){
 const box=panel.open?$('dialogNotice'):$('notice');
 clearTimeout(timer);$('notice').textContent='';
-box.textContent=v;timer=setTimeout(()=>box.textContent='',2600)
+box.textContent=v;timer=setTimeout(()=>box.textContent='',ms)
 }
 function save(){if(local)try{localStorage.setItem(conf,JSON.stringify(record));localStorage.setItem(cardConf,JSON.stringify(turned))}catch{local=false}}
 function lessonNavigation(){
@@ -70,7 +72,7 @@ function paint(){
 let d=course[unit],body=d.body.filter((_,i)=>i%2===lang),h='';
 if(page===0){
 const heads=d.heads.map(tr),last=body.length-1;
-h='<div class="grid"><section><div class="question"><strong>'+heads[0]+'</strong><p>'+body[0]+'</p></div>'+body.slice(1,last).map((p,i)=>'<h3>'+heads[i+1]+'</h3><p>'+p+'</p>').join('')+'<details class="math"><summary>'+t('想知道怎麼算？展開看步驟','Curious about the maths? See the steps')+'</summary><p>'+body[last]+'</p></details>'+btn('page:1',t('從第一張圖開始','Explore from the first diagram')+icon('arrow'),'primary')+'</section><div class="sticky"><h3 class="sideIntro">'+tr(meta.lessons[unit].side)+'</h3>'+diagram()+btn('case',t('查看案例資料','View case records'),'plain caseLink')+'</div></div>'}
+h='<div class="grid"><section><div class="question"><strong>'+heads[0]+'</strong><p>'+body[0]+'</p></div>'+body.slice(1,last).map((p,i)=>'<h3>'+heads[i+1]+'</h3><p>'+p+'</p>').join('')+'<details class="math"><summary>'+t('想知道怎麼算？展開看步驟','Curious about the maths? See the steps')+'</summary><p>'+body[last]+'</p>'+(d.extra?'<p>'+tr(d.extra)+'</p>':'')+'</details>'+btn('page:1',t('從第一張圖開始','Explore from the first diagram')+icon('arrow'),'primary')+'</section><div class="sticky"><h3 class="sideIntro">'+tr(meta.lessons[unit].side)+'</h3>'+diagram()+btn('case',t('查看案例資料','View case records'),'plain caseLink')+'</div></div>'}
 if(page===1)h='<div class="grid narrow"><div class="figs">'+chartNames[unit].map((a,i)=>btn('fig:'+i,num(i+1)+'　'+tr(a),'pick '+active(i===fig))).join('')+'</div>'+diagram()+'</div>';
 if(page===2){
 h='<div class="deck"><div class="pair">'+[0,1].map(n=>{
@@ -78,17 +80,19 @@ const a=d.cards[card+n],side=flipped[n];
 return '<button type="button" class="turn" title="'+t('點選翻面，再點翻回','Select to turn the card over or back')+'" data-act="flip:'+n+'" aria-pressed="'+side+'"><span class="rotor">'+[0,1].map(f=>'<span class="face '+(f?'reverse':'')+'" aria-hidden="'+(Boolean(f)!==side)+'"><strong>'+a[0][lang]+'</strong><span>'+a[f+1][lang]+'</span><i aria-hidden="true">↻</i></span>').join('')+'</span></button>'}).join('')+'</div><div class="row">'+btn('backcard',t('← 上兩張','← Previous pair'),'plain')+'<b>'+(card/2+1)+' / '+d.cards.length/2+'</b>'+btn('nextcard',t('下兩張 →','Next pair →'),'plain')+'</div></div>'}
 if(page===3)h=quizView();
 if(page===4){const k=d.task,cell=v=>tr(v);
-h='<div class="taskPage"><h3>'+tr(k.title)+'</h3>'+k.intro.map(p=>'<p>'+tr(p)+'</p>').join('')+k.tables.map(a=>(a.title?'<h4>'+tr(a.title)+'</h4>':'')+'<div class="scroll" tabindex="0"><table><thead><tr>'+a.rows[0].map(c=>'<th>'+cell(c)+'</th>').join('')+'</tr></thead><tbody>'+a.rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+cell(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('')+'<h4>'+t('請完成','Your task')+'</h4><ol>'+k.steps.map(p=>'<li>'+tr(p)+'</li>').join('')+'</ol><p class="hint">'+t('請先自行作答。本頁不收集文字，不需輸入真實資料。','Work privately before checking. No text is collected. Keep real project information private.')+'</p><details><summary>'+t('對照參考思路','Compare your reasoning')+'</summary><ul>'+k.hints.map(p=>'<li>'+tr(p)+'</li>').join('')+'</ul></details>'+(unit===names.length-1?btn('stats',t('回顧進度','Review progress')+icon('arrow'),'primary'):'')+'</div>'}
+const work='<h3>'+tr(k.title)+'</h3>'+k.intro.map(p=>'<p>'+tr(p)+'</p>').join('')+k.tables.map(a=>(a.title?'<h4>'+tr(a.title)+'</h4>':'')+'<div class="scroll" tabindex="0"><table><thead><tr>'+a.rows[0].map(c=>'<th>'+cell(c)+'</th>').join('')+'</tr></thead><tbody>'+a.rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+cell(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('')+(k.steps.length?'<h4>'+t('請完成','Your task')+'</h4><ol>'+k.steps.map(p=>'<li>'+tr(p)+'</li>').join('')+'</ol>':'')+'<p class="hint">'+t('請先自行作答。本頁不收集文字，不需輸入真實資料。','Work privately before checking. No text is collected. Keep real project information private.')+'</p><details><summary>'+t('對照參考思路','Compare your reasoning')+'</summary>'+(k.hints.length>1?'<ul>'+k.hints.map(p=>'<li>'+tr(p)+'</li>').join('')+'</ul>':'<p>'+tr(k.hints[0])+'</p>')+'</details>'+(unit===names.length-1?btn('stats',t('回顧進度','Review progress')+icon('arrow'),'primary'):'');
+// A task without its own tables needs the case records beside it.
+h=k.tables.length?'<div class="taskPage">'+work+'</div>':'<div class="grid"><section>'+work+'</section><aside>'+exhibits()+'</aside></div>'}
 $('content').innerHTML=h;
 updateProgress()
 }
 function popup(kind){
 
 mode=kind;let title='',body='';
-if(kind==='menu'){title=tr(meta.title);body=names.map((v,i)=>btn('unit:'+i,num(i+1)+'　'+tr(long[i]),'menuitem')).join('')+(filmReady()?filmLink('menuitem menuLink',''):'')+motionLink('menuitem menuLink','')+btn('case',t('查看案例','View case'),'menuitem')+btn('stats',t('學習紀錄','Progress'),'menuitem')+btn('glossary',t('名詞解釋','Glossary'),'menuitem')+btn('terms',t('縮寫與使用說明','Abbreviations and usage notes'),'menuitem')}
+if(kind==='menu'){title=tr(meta.title);body='<a class="menuitem menuLink hubLink" href="'+hub+'">'+t('← 系列首頁（所有課程）','← Series home (all courses)')+'</a>'+names.map((v,i)=>btn('unit:'+i,num(i+1)+'　'+tr(long[i]),'menuitem')).join('')+(filmReady()?filmLink('menuitem menuLink',''):'')+motionLink('menuitem menuLink','')+btn('case',t('查看案例','View case'),'menuitem')+btn('stats',t('學習紀錄','Progress'),'menuitem')+btn('glossary',t('名詞解釋','Glossary'),'menuitem')+btn('terms',t('縮寫與使用說明','Abbreviations and usage notes'),'menuitem')}
 if(kind==='glossary'){title=t('名詞解釋','Glossary');const list=i=>'<dl class="glossary">'+course[i].terms.map(([n,d])=>{const [a,b]=n.split('~');return '<dt>'+(lang?b+(a===b?'':' <span lang="zh-Hant-TW">'+a+'</span>'):a+(a===b?'':' <span lang="en">'+b+'</span>'))+'</dt><dd>'+tr(d)+'</dd>'}).join('')+'</dl>';body=course.map((_,i)=>i===unit?i:-1).concat(course.map((_,i)=>i===unit?-1:i)).filter(i=>i>=0).map(i=>'<details '+(i===unit?'open':'')+'><summary>'+t('第 '+(i+1)+' 單元　','Lesson '+(i+1)+'　')+tr(long[i])+'</summary>'+list(i)+'</details>').join('')}
 if(kind==='case'){title=tr(meta.caseTitle);body='<p>'+tr(meta.caseIntro)+'</p>'+exhibits(true)}
-if(kind==='terms'){title=t('縮寫與使用說明','Abbreviations and usage notes');body='<p>'+meta.terms.join('<br>')+'</p><p>'+rights()+'</p><p>'+t('個人頁為外部連結，由你主動開啟。教材是虛構案例，工程核定由權責人負責。','The profile page is an external link that opens only when you choose it. The case is fictional. Authorised engineers make technical decisions.')+'</p>'}
+if(kind==='terms'){title=t('縮寫與使用說明','Abbreviations and usage notes');body='<p>'+meta.terms.join('<br>')+'</p><p>'+rights()+'</p><p>'+t('個人頁為外部連結，由你主動開啟。教材是虛構案例，工程核定由權責人負責。','The profile page is an external link that opens only when you choose it. The case is fictional. Authorised engineers make technical decisions.')+'</p><p class="voices">'+t('這台裝置可用的中英文聲線：','Chinese and English voices on this device: ')+(LocalVoice.list().join('、')||t('無','none'))+'</p>'}
 if(kind==='stats'){
 title=t('學習紀錄','Practice record');
 body='<div class="reportGrid"><b>'+t('單元','Lesson')+'</b><b>'+t('翻轉卡','Flashcards')+'</b><b>'+t('自我測驗','Quiz')+'</b><b>'+t('答對','Correct')+'</b>'+names.map((n,i)=>{const r=quizPart(i);return '<strong>'+tr(n)+'</strong><span>'+cardPart(i).filter(Boolean).length+' / '+cardSizes[i]+'</span><span>'+r.filter(Boolean).length+' / '+r.length+'</span><span>'+r.filter(v=>v===1).length+'</span>'}).join('')+'<strong>'+t('合計','Total')+'</strong><span>'+turned.filter(Boolean).length+' / '+cardCount+'</span><span>'+total()+' / '+quizCount+'</span><span>'+record.filter(v=>v===1).length+'</span></div>'+
@@ -136,7 +140,7 @@ function reading(){
 }
 function talk(){
 if(speaking){paused=!paused;if(paused)LocalVoice.pause();else{LocalVoice.resume();const next=continueReading;continueReading=null;if(next)next()}audioButtons();return}
-const unavailable=()=>notify(t('目前無法使用本機朗讀，請閱讀文字。','Local narration unavailable. Text remains available.'));
+const unavailable=()=>notify(t(...LocalVoice.reason()),7000);
 const voice=LocalVoice.selected();if(!voice)return unavailable();
 const {name,text}=reading();
 const chunks=narrationChunks(text),id=++stamp;
@@ -167,7 +171,7 @@ if(a==='page'){page=x;state=[];fig=x===1?0:meta.lessons[unit].fig;render();docum
 else if(a==='lang'||a==='theme'){if(a==='lang')lang=1-lang;else dark=!dark;render()}
 else{
 let m=course[unit];if(['fig','figprev','fignext'].includes(a)){let n=chartNames[unit].length;fig=a==='fig'?x:(fig+n+(a==='figprev'?-1:1))%n;state=[]}
-if(a==='set'){state[x]=y;}
+if(a==='set'){state[x]=y;if(typeof choiceMade==='function')choiceMade(unit,fig,state,x)}
 if(a==='reset')state=[];
 if(a==='flip'){flipped[x]=!flipped[x];turned[cardStart(unit)+card+x]=1;save();updateProgress();b.setAttribute('aria-pressed',String(flipped[x]));b.querySelectorAll('.face').forEach((f,i)=>f.setAttribute('aria-hidden',String(Boolean(i)!==flipped[x])));return}
 if(a==='nextcard'||a==='backcard'){card=(card+m.cards.length+(a==='nextcard'?2:-2))%m.cards.length;flipped=[false,false]}
