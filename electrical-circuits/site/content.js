@@ -323,8 +323,8 @@ const course=[
    },
    {
     "q": [
-     "耗能應記為 W 或 Wh？說明理由。",
-     "Should energy use be recorded in W or Wh? Explain."
+     "記錄用掉多少能量，應該用 W 還是 Wh？",
+     "Should energy use be recorded in W or Wh?"
     ],
     "p": [
      [
@@ -430,7 +430,9 @@ const course=[
    "tables": [],
    "steps": [],
    "hints": [
-    "兩個數字確實一樣。先請測試同事確認當時螢幕是否開啟，以及量的是整台裝置還是單一模組。再請供應商補上電源的適用條件。~The figures match. Ask whether the screen was on and whether the reading covers the whole device or just one module. Ask the supplier for the rating conditions."
+    "先比較 2 個數字的意思：一個是估計，一個是量到的。~Compare what the 2 figures mean. One is an estimate and the other a reading.",
+    "把測試紀錄從頭讀一遍。要重做這次測試，還缺哪些說明？~Read the test log from start to finish. What else would you need to repeat the test?",
+    "先肯定相同的部分，再說還缺什麼，並寫明要問誰。~Start with what matches, then say what is missing and who you would ask."
    ]
   }
  },
@@ -820,7 +822,9 @@ const course=[
    "tables": [],
    "steps": [],
    "hints": [
-    "從電源正端經螢幕，再沿共用回線回到負端。其他功能正常嗎？螢幕兩端量到多少伏特？當時哪個模組正在工作？~Trace from positive through the display and back to negative. Do other functions work? What voltage is across the display? Which modules were active?"
+    "從電源正端出發，沿線走一圈，回到負端才算完成。~Start at the positive terminal and follow the line. You are done only when you reach the negative terminal.",
+    "其他模組是否正常，能幫你排除哪些可能？~If the other modules still work, what does that rule out?",
+    "好的問題可以用量測結果或紀錄來回答。~A good question can be answered with a reading or a record."
    ]
   }
  },
@@ -1170,7 +1174,9 @@ const course=[
    "tables": [],
    "steps": [],
    "hints": [
-    "以目前估計，供電餘量從 10% 降到 4%。請先確認最亮的時刻是否剛好也在無線傳輸，再決定是否調整時程。~Estimated spare capacity falls from 10% to 4%. Check whether peak brightness coincides with transmission before changing the schedule."
+    "先確認百分比的分母是什麼，再比較調亮前後。~Check what the percentage is based on, then compare before and after the change.",
+    "估算時，有沒有把某些高峰當成同時發生？哪項測試能確認？~Did the estimate treat some peaks as happening together? Which test would confirm it?",
+    "分清楚已知的數字和估算的假設。~Separate the known figures from the assumptions."
    ]
   }
  },
@@ -1572,7 +1578,9 @@ const course=[
    "tables": [],
    "steps": [],
    "hints": [
-    "最低量到 4.65 伏特，低於一般下限約 2 毫秒。還需要完整紀錄、儀器設定、對時資料，以及短暫下降的容許條件。~The minimum was 4.65 volts, with about 2 milliseconds below the general limit. Request the full trace, settings, timing alignment and transient limits."
+    "同事看不到圖，所以每個數字都要有單位，並說明和什麼相比。~Your colleague can't see the trace, so give each figure a unit and say what it is compared with.",
+    "一般下限能直接用來判斷短暫的下降嗎？~Can the general limit be used to judge a brief dip?",
+    "兩份紀錄要放在一起比較，還需要什麼條件？~What would you need before comparing the 2 records?"
    ]
   }
  },
@@ -1805,8 +1813,8 @@ const course=[
    },
    {
     "q": [
-     "獨立算例的量測區間為 4.76 ±0.02 V。規則要求全區間 ≥4.75 V。可否通過？列出下界。",
-     "A separate measurement interval is 4.76 ±0.02 V. The entire interval must be ≥4.75 V. Does it pass? Give the lower bound."
+     "獨立算例的量測區間為 4.76 ±0.02 V。規則要求整個區間都要 ≥4.75 V。可以通過嗎？下界是多少？",
+     "A separate measurement interval is 4.76 ±0.02 V. The entire interval must be ≥4.75 V. Does it pass, and what is the lower bound?"
     ],
     "p": [
      [
@@ -1962,7 +1970,10 @@ const course=[
    "tables": [],
    "steps": [],
    "hints": [
-    "我建議先保留議題。第 1 天請工程團隊確認短暫壓降的限制，第 2 天追蹤同樣韌體下的比較結果。第 3 天若資料仍不足，請主管延後依賴這項驗收的決定。~Keep the issue open. Ask engineers for transient limits on day 1 and check matched comparisons on day 2. If evidence is still missing on day 3, defer decisions that rely on acceptance."
+    "比較前後兩輪測試。改了幾項？這會影響你能下什麼結論？~Compare the 2 rounds of tests. How many things changed, and what does that let you conclude?",
+    "每一項待補資料都要有負責人與日期。~Give each missing item an owner and a date.",
+    "如果資料到期還沒來，哪些決定可以先做，哪些要等？~If the evidence is late, which decisions can go ahead and which must wait?",
+    "你可以提出建議，但是否符合規格由技術主管判定。~You can recommend, but the technical lead decides whether the specification is met."
    ]
   }
  }
