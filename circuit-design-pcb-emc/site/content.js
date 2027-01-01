@@ -3,7 +3,7 @@ const meta={
  "code": "CD01",
  "store": "el.cd.web.01",
  "number": "03",
- "film": "",
+ "film": "https://youtu.be/rZYQ11zEJV4",
  "animation": "../animation/Preview.html",
  "title": "電路設計、電路板與 EMC~Circuit Design, PCBs and EMC",
  "lead": "從 5 個工作問題開始~5 questions for your next review",
