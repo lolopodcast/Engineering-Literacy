@@ -40,7 +40,7 @@ function seek(ms){
 }
 function unavailable(){
   voice=null;
-  statusLine.textContent="本機朗讀不可用，繼續播放字幕。 / Captions only. Local narration unavailable.";
+  const [zh,en]=LocalVoice.reason();statusLine.textContent=zh+"先播放字幕。 / "+en+" Captions only for now.";
 }
 function tick(now){
   if(!running)return;
