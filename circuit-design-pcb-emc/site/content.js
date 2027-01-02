@@ -74,7 +74,7 @@ const meta={
     "讀值~The reading",
     "二氧化碳平均值正確，跳動從約 ±20 變成 ±60 ppm。~The average carbon dioxide reading is right, but it now jumps by about ±60 ppm instead of ±20.",
     "接地~The ground",
-    "風扇的寬走線切出 20 × 9 毫米的缺口，時脈線剛好跨過。~The fan's wide trace cuts a 20 × 9 millimetre gap, and the clock trace crosses it.",
+    "風扇的寬走線從板邊切出一道缺口，寬 20 毫米，超過時脈線 9 毫米。~The fan's wide trace cuts a gap in from the board edge. It is 20 millimetres wide and runs 9 millimetres past the clock trace.",
     "擺放~Placement",
     "去耦電容離微控制器 25 毫米，第 1 版是 3 毫米。感測線離電感 5 毫米。~The decoupling capacitor is 25 millimetres from the microcontroller, compared with 3 in version 1. The sensor trace is 5 millimetres from the inductor."
    ],
@@ -1171,8 +1171,8 @@ const course=[
    "The way back is usually the ground plane, a large sheet of copper. Slowly changing current spreads out and takes the path of least resistance. Fast signals behave differently. Their return current gathers directly under the signal trace and follows it closely, because that is the easiest way. A clock is one of these signals. It keeps the chips working to the same beat and changes tens of millions of times a second.",
    "去的線和回來的路圍成一個迴路（loop）。迴路很小時，兩邊的影響大多互相抵消。迴路變大，就像一支天線，容易把雜訊送出去，也容易接收別人的雜訊。所以好的布局會讓回流緊貼訊號線，讓迴路越小越好。",
    "The outward trace and the way back form a loop. When the loop is small, the effects of the 2 sides mostly cancel out. A bigger loop acts like an antenna. It sends out noise more easily and picks it up more easily too. A good layout keeps the return current close to the signal, so the loop stays as small as possible.",
-   "第 1 版的時脈線長 100 毫米，接地平面就在下方 0.2 毫米，迴路面積只有 20 平方毫米。第 2 版為了風扇的寬走線，接地平面被切開一道 20 × 9 毫米的缺口。時脈線剛好跨過它，回流過不去，只好繞一圈，多出 180 平方毫米。這裡先只看缺口，假設離接地的距離不變，總面積就變成 200，是原來的 10 倍。這可以解釋雜訊為什麼可能變大，但電感和風扇線也換了，所以還是假說。要補好缺口再量一次，才能確認。",
-   "In version 1, the clock trace is 100 millimetres long with the ground plane just 0.2 millimetres below it. The loop area is only 20 square millimetres. In version 2, the fan's wide trace cuts a gap of 20 by 9 millimetres in the ground plane, and the clock trace crosses it. The return current can't get through, so it goes round, adding 180 square millimetres. Look at the gap alone for now, and assume the distance to ground stays the same. The total is then 200, or 10 times as much. This could explain the extra noise. But the inductor and the fan cable changed too, so it's still a hypothesis. Close the gap and measure again to find out.",
+   "第 1 版的時脈線長 100 毫米，接地平面就在下方 0.2 毫米，迴路面積只有 20 平方毫米。第 2 版為了風扇的寬走線，接地平面被切開一道缺口。缺口從板子邊緣切進來，寬 20 毫米，超過時脈線 9 毫米。時脈線跨過它，回流過不去，只好繞一圈，多出 20 × 9 = 180 平方毫米。這裡先只看缺口，假設離接地的距離不變，總面積就變成 200，是原來的 10 倍。這可以解釋雜訊為什麼可能變大，但電感和風扇線也換了，所以還是假說。要補好缺口再量一次，才能確認。",
+   "In version 1, the clock trace is 100 millimetres long with the ground plane just 0.2 millimetres below it. The loop area is only 20 square millimetres. In version 2, the fan's wide trace cuts a gap in the ground plane. It starts at the edge of the board, is 20 millimetres wide and runs 9 millimetres past the clock trace. The return current can't cross it, so it goes round, adding 20 × 9 = 180 square millimetres. Look at the gap alone for now, and assume the distance to ground stays the same. The total is then 200, or 10 times as much. This could explain the extra noise. But the inductor and the fan cable changed too, so it's still a hypothesis. Close the gap and measure again to find out.",
    "剛才只看缺口。實際上，4 層板的接地層就在表面下方，2 層板的接地卻在背面。板子厚 1.6 毫米，中間大約隔 1.5 毫米。所以改成 2 層板，就算接地完整，面積也有 100 × 1.5 = 150 平方毫米，是第 1 版的 7.5 倍。再加上缺口的 180，共 330，是 16.5 倍。補好缺口只會回到 150，回不到 20。所以修改 2 層板能改善多少，要做出樣機再量，不能先當成會恢復原狀。",
    "So far we've looked only at the gap. In fact, a 4-layer board has its ground layer just under the surface, while a 2-layer board has its ground on the back. The board is 1.6 millimetres thick, so the two are about 1.5 millimetres apart. Even with unbroken ground, a 2-layer board gives a loop of 100 × 1.5 = 150 square millimetres, 7.5 times version 1. Add 180 for the gap and it's 330, or 16.5 times. Closing the gap only takes it back to 150, not 20. So don't assume that revising the 2-layer board will put things back as they were. Build one and measure it.",
    "晶片工作時，會突然需要一小股電流。電源太遠，來不及供應，電壓就會抖動。所以在晶片的電源腳旁邊放一顆小電容，先頂一下，這叫去耦電容（decoupling capacitor）。它像放在門口的水桶，放遠了就沒有用。標示值也要小心。案例中標示 10 微法拉（µF）的陶瓷電容，加上 3.3 伏特後只剩約 6 微法拉。很多高容量的陶瓷電容都會這樣，降低多少因型號而異。實際設計常分工：很小的電容緊靠電源腳，像這種較大的可以稍遠一點。",
@@ -1547,7 +1547,7 @@ const course=[
       [
        "1",
        "時脈線~Clock trace",
-       "長 100 mm，跨過 20 × 9 mm 的接地缺口~100 mm long, crosses a 20 × 9 mm gap in the ground"
+       "長 100 mm，跨過從板邊切入的接地缺口。缺口寬 20 mm，超過時脈線 9 mm~100 mm long, crosses a gap cut in from the board edge. The gap is 20 mm wide and runs 9 mm past the trace"
       ],
       [
        "2",
