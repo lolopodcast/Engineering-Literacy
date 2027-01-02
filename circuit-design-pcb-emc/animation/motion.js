@@ -207,8 +207,8 @@ if(cut&&v>.05)s+='<path d="M562 '+Y+'H718V'+mix(Y+18,486,v)+'H562Z" fill="'+red+
 s+=line(ret,teal,7,'stroke-dasharray="14 10" stroke-dashoffset="'+(reduce?0:Math.floor(clock/50)%24)+'"')+line('M250 '+Y+'H1030',red,7)+[250,1030].map(x=>'<circle cx="'+x+'" cy="'+(Y+9)+'" r="17" fill="'+ink+'"/>').join('');
 s+=text(430,Y-20,'訊號  Signal',24,red)+text(430,Y+52,'回流  Return current',24,teal);
 if(on(3)&&!cut)s+=fade(3,text(640,578,'圍出 20 mm²  /  Loop of 20 mm²',32,teal),500,2600);
-if(on(5))s+=fade(5,text(640,578,'20 → 200 mm²，10 倍  /  10 times',34,red));
-foot=on(5)?'示意圖，未按比例  /  Illustration, not to scale':cut?'過不了缺口，只好繞路  /  It can’t cross, so it goes round':'回流緊貼在訊號下方  /  The return stays right under the signal';
+if(on(5))s+=fade(5,text(640,578,'只算缺口：20 → 200 mm²，10 倍  /  The gap alone: 10 times',30,red));
+foot=on(5)?'2 層板離接地更遠，實際迴路更大  /  With 2 layers the ground is further away, so the loop is bigger still':cut?'過不了缺口，只好繞路  /  It can’t cross, so it goes round':'回流緊貼在訊號下方  /  The return stays right under the signal';
 }else if(!on(7)){
 const w=(x,r,c)=>[0,1,2].map(i=>{const v=reduce?.25+i*.25:(clock%2400/2400+i/3)%1,R=r+v*90;return '<circle cx="'+x+'" cy="410" r="'+R.toFixed(0)+'" fill="none" stroke="'+c+'" stroke-width="5" opacity="'+(1-v).toFixed(2)+'"/>'}).join('');
 s+=rect(300,396,100,20,tile,4,'stroke="'+teal+'" stroke-width="6"')+text(350,500,'迴路小  /  Small loop',28,teal)+text(350,536,'大多互相抵消  /  Mostly cancels out',21,muted);
