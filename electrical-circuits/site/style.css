@@ -223,3 +223,6 @@ html{font-size:118.75%}
 #bar .brand{width:auto;max-width:none;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
 #bar .tools{flex:none}
 .voices{font-size:.75rem;color:var(--muted)}
+
+/* Break a long Chinese title at punctuation, not inside a word. */
+html:not(:lang(en)) .copy h1{word-break:keep-all}
