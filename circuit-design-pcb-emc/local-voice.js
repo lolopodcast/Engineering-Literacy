@@ -23,9 +23,15 @@ const LocalVoice = (() => {
     return voices().filter(v => v.localService === true &&
       locale.test(tag(v)) && !/\b(online|cloud|remote)\b|線上|雲端/i.test(v.name));
   }
-  // Chrome's online British male voice. The text is sent to Google, so ask first.
+  // Online English voices: Google's in Chrome, Microsoft's in Edge. The text leaves the device, so ask first.
+  const microsoft = v => /^Microsoft .*\bonline\b/i.test(v.name);
   function onlineVoice() {
-    return english ? voices().find(v => v.name === "Google UK English Male") : undefined;
+    if (!english) return undefined;
+    const google = voices().find(v => v.name === "Google UK English Male");
+    if (google) return google;
+    const edge = voices().filter(v => microsoft(v) && /^en-(GB|US)$/i.test(tag(v)));
+    const british = edge.filter(v => /^en-GB$/i.test(tag(v)));
+    return british.find(v => /\b(ryan|thomas)\b/i.test(v.name)) || british[0] || edge.find(preferred) || edge[0];
   }
   function preferred(v) {
     return english ? /\b(male|george|ryan|daniel|oliver|david|mark|guy)\b/i.test(v.name) && !/\bfemale\b/i.test(v.name)
@@ -43,9 +49,10 @@ const LocalVoice = (() => {
     if (local) return local;
     const online = onlineVoice();
     if (!online) return undefined;
+    const [browser, company] = microsoft(online) ? ["Edge", "Microsoft"] : ["Chrome", "Google"];
     if (!onlineApproved) onlineApproved = window.confirm(
-      "This device has no local English voice. Use Chrome's online British male voice? The narration text will be sent to Google.\n\n" +
-      "這台電腦沒有本機英文聲線。要改用 Chrome 的線上英式男聲嗎？旁白文字會傳送給 Google 處理。");
+      `This device has no local English voice. Use ${browser}'s online English voice? The narration text will be sent to ${company}.\n\n` +
+      `這台裝置沒有本機英文聲線。要改用 ${browser} 的線上英文聲線嗎？旁白文字會傳送給 ${company} 處理。`);
     return onlineApproved ? online : undefined;
   }
   // Speech only: use second-tone homophones for 量 (to measure) and 調 (to adjust).
@@ -84,7 +91,7 @@ const LocalVoice = (() => {
   }
   function pause() {
     if (!active) return;
-    if (active.voice.localService === true && !android) return synth.pause();
+    if (active.voice.localService === true && !microsoft(active.voice) && !android) return synth.pause();
     // Online and Android voices may not resume reliably. Stop now and repeat the sentence on resume.
     const sentence = active;
     cancel();
