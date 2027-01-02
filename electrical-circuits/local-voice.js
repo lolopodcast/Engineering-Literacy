@@ -23,9 +23,15 @@ const LocalVoice = (() => {
     return voices().filter(v => v.localService === true &&
       locale.test(tag(v)) && !/\b(online|cloud|remote)\b|線上|雲端/i.test(v.name));
   }
-  // Chrome's online British male voice. The text is sent to Google, so ask first.
+  // Online English voices: Google's in Chrome, Microsoft's in Edge. The text leaves the device, so ask first.
+  const microsoft = v => /^Microsoft .*\bonline\b/i.test(v.name);
   function onlineVoice() {
-    return english ? voices().find(v => v.name === "Google UK English Male") : undefined;
+    if (!english) return undefined;
+    const google = voices().find(v => v.name === "Google UK English Male");
+    if (google) return google;
+    const edge = voices().filter(v => microsoft(v) && /^en-(GB|US)$/i.test(tag(v)));
+    const british = edge.filter(v => /^en-GB$/i.test(tag(v)));
+    return british.find(v => /\b(ryan|thomas)\b/i.test(v.name)) || british[0] || edge.find(preferred) || edge[0];
   }
   function preferred(v) {
     return english ? /\b(male|george|ryan|daniel|oliver|david|mark|guy)\b/i.test(v.name) && !/\bfemale\b/i.test(v.name)
@@ -43,9 +49,10 @@ const LocalVoice = (() => {
     if (local) return local;
     const online = onlineVoice();
     if (!online) return undefined;
+    const [browser, company] = microsoft(online) ? ["Edge", "Microsoft"] : ["Chrome", "Google"];
     if (!onlineApproved) onlineApproved = window.confirm(
-      "This device has no local English voice. Use Chrome's online British male voice? The narration text will be sent to Google.\n\n" +
-      "這台電腦沒有本機英文聲線。要改用 Chrome 的線上英式男聲嗎？旁白文字會傳送給 Google 處理。");
+      `This device has no local English voice. Use ${browser}'s online English voice? The narration text will be sent to ${company}.\n\n` +
+      `這台裝置沒有本機英文聲線。要改用 ${browser} 的線上英文聲線嗎？旁白文字會傳送給 ${company} 處理。`);
     return onlineApproved ? online : undefined;
   }
   // Speech only: use second-tone homophones for 量 (to measure) and 調 (to adjust).
@@ -53,7 +60,7 @@ const LocalVoice = (() => {
   // LED is spelled out. 2 before a counting word is 兩, but 第 2 stays 二. 重工 takes the second tone.
   function spoken(text) {
     text = text.replace(/\bLED(s?)\b/g, "L E D$1");
-    return english ? text : text.replace(/(?<![\d.,/第]|第 ) ?(?<![\d.,/第]|第 )2 ?(?=(?:種|個|顆|台|次|項|件|份|點|隻|條|題|張|列|段|週|天|倍|層|類|組|位|人|伏特|安培|瓦|毫|小時|分鐘|秒))/g, "兩").replace(/重工/g, "崇工").replace(/(?<![容能數餘本用重質流產總微購訂大小理]|資料|(?<!至)少)量(?!產|化|販)/g, "良").replace(/(?<![步單音語強聲])調(?!查)/g, "條");
+    return english ? text : text.replace(/(?<![\d.,/第]|第 ) ?(?<![\d.,/第]|第 )2 ?(?=(?:種|個|顆|台|次|項|件|份|點|隻|條|題|張|列|段|週|天|倍|層|類|組|位|人|伏特|安培|瓦|毫|小時|分鐘|秒))/g, "兩").replace(/重(?=[工畫改測做新複寫])/g, "崇").replace(/(?<![容能數餘本用重質流產總微購訂大小理銷盡]|資料|(?<!至)少)量(?!產|化|販|大(?![了概約致]))/g, "良").replace(/(?<![步單音語強聲])調(?!查)/g, "條");
   }
   function cancel() {
     held = null;
@@ -84,7 +91,7 @@ const LocalVoice = (() => {
   }
   function pause() {
     if (!active) return;
-    if (active.voice.localService === true && !android) return synth.pause();
+    if (active.voice.localService === true && !microsoft(active.voice) && !android) return synth.pause();
     // Online and Android voices may not resume reliably. Stop now and repeat the sentence on resume.
     const sentence = active;
     cancel();
